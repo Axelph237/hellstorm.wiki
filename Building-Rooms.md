@@ -1,166 +1,93 @@
 # Building rooms
 
-A room is one or more boxes of space. Hellstorm uses rooms to know where each player is, which parts of the map are locked, and which spawn markers can spawn zombies. Doors stand between rooms, and windows open into them. This page covers how to draw rooms, edit them, and read the outlines.
+A room is one or more boxes of space. Hellstorm uses rooms to track where players are, which parts of the map are locked, and which spawn markers are active.
 
-In the commands, `zones` means rooms, doors, and windows together. All `/hs zones` commands need operator permission.
-
-## Room names
-
-A room's name is 1 to 32 characters. Use lowercase letters `a` to `z`, digits, and `_`. For example, `start`, `hall_2`, or `lab`.
+Room names are 1 to 32 characters of `a` to `z`, `0` to `9`, and `_`, such as `start` or `hall_2`.
 
 ## Add a room from a selection
 
-1. Select one or more boxes with the Zone Wand. See [Getting Started](Getting-Started#select-blocks-with-the-zone-wand).
-2. Run the add command:
+Select one or more boxes with the [Zone Wand](Getting-Started#select-blocks-with-the-zone-wand), then run:
 
 ```
 /hs zones add room <room> [start]
 ```
 
-| Argument | Values | Default | Meaning |
-|---|---|---|---|
-| `room` | A room name | Required | The room to create, or the room to add boxes to. |
-| `start` | `true` or `false` | `false` | Whether a new room is a start room. It is ignored when the room already exists. |
+`start` (`true` or `false`, default `false`) makes a new room a start room. It's ignored for a room that already exists.
 
-If no room has that name, the command creates it. If the room exists, the selection's boxes join it, and the room keeps its own start setting. A room is the union of its boxes, so you build an L-shaped room or a corridor with side rooms by adding more boxes to the same name. A box that lies inside one of the room's existing boxes is skipped. Existing boxes that lie inside the new box are dropped.
+A new name creates the room. An existing name adds the boxes to it, which is how you build L-shapes and side rooms. A new box inside one of the room's boxes is skipped, and existing boxes inside the new box are dropped. The command fails if any box overlaps a different room. On success it prints nothing and the outline appears.
 
-The command fails if any box of the selection overlaps a different room. Rooms never overlap each other.
+### What to put in a room
 
-On success the command prints nothing, and the room's outline appears.
-
-### Decide what goes in a room
-
-Draw the room around the space that players and zombies walk through. A few rules help:
-
-- Include the air where players stand. A player counts as in a room when the block at their feet is inside one of its boxes.
-- A corner is the block you click, so clicking the floor and the ceiling takes them into the room. That is fine, but two rooms that share a wall can't both take it in.
-- Two rooms connect where their boxes touch and a zombie can step across, or through a gap of up to 2 blocks that belong to no room, such as a doorway or an arch. The gap size is `map.max_passage_gap` in the [server config](Configuration).
-- A door's blocks may sit inside a room's boxes. A closed door always counts as a wall, so the rooms stay apart until a player buys it.
+- Include the air where players stand. A player is in a room when the block at their feet is in one of its boxes.
+- Corners are the blocks you click, so clicking the floor and ceiling takes them into the room. Two rooms that share a wall can't both take it.
+- Two rooms connect where their boxes touch and a zombie can step across, or through a gap of up to 2 blocks that belong to no room, such as a doorway (`map.max_passage_gap`).
+- A door's blocks may sit inside a room. A closed door always counts as a wall.
 
 ## Mark a start room
-
-Players spawn in start rooms when the game starts. A map needs at least one. To change a room after you create it, run:
 
 ```
 /hs zones set room <room> start <true|false>
 ```
 
-Players spawn on any standing spot in a start room: a solid floor no taller than a full block, with two blocks of headroom. Only the largest group of spots that players can walk between is used. If you drew a box past a wall by mistake, the spots on the far side get no players, and the validator warns about them. See [Validating Maps](Validating-Maps).
+Players spawn on any standing spot in a start room, meaning a solid floor no taller than a full block with two blocks of headroom. The game uses only the largest group of spots that connect on foot. If a box reaches past a wall, the spots on the far side get no players and the validator warns about them.
 
-## Detect a room automatically
+## Detect a room
 
-Instead of clicking corners, you can stand inside a closed room and let Hellstorm fill it.
+Stand inside a closed, unmapped room and let Hellstorm fill it.
 
-1. Stand in the room, on open ground, outside every existing room.
-2. Run `/hs zones detect <room>`.
-3. Check the light blue boxes that preview the result.
-4. Run `/hs zones confirm` to add the boxes to the room, or `/hs zones cancel` to discard them.
+1. Run `/hs zones detect <room>`.
+2. Check the light blue preview boxes.
+3. Run `/hs zones confirm` to add them, or `/hs zones cancel` to discard them.
 
-Detection spreads through every connected block of open space, starting at your feet. It stops at any block that has a collision box, at window barricades, and at space that already belongs to a room. It adds only the open space, not the walls, floor, or ceiling. If the room you name already exists, the detected boxes join it. A detected room is not a start room until you set it with `/hs zones set room`.
+The fill spreads through open space from your feet. It stops at blocks with a collision box, window barricades, and existing rooms, so it takes only the air, not the walls. Carpets, slabs, and stairs are left out, so add a box over them by hand if players stand on them. A detected room isn't a start room until you set it. Running `detect` again replaces the pending preview.
 
-Detection fails in these cases:
-
-| Message | Cause | Fix |
-|---|---|---|
-| You're standing in room X, which is already mapped | Your feet are inside an existing room. | Step into the unmapped space you want to add. |
-| No closed room found within N blocks | The fill reached the limit of 32,768 blocks (`tools.detect_max_volume`). An open doorway or a gap usually lets the fill escape. | Close the gaps, make the openings into doors first, or raise the limit. |
-| Your feet are inside a solid block | The block at your feet has a collision box. Carpet and slabs count. | Step into open air. |
-
-Blocks with a collision box, such as carpets, slabs, and stairs, are left out of a detected room. If players will stand on them, add a box over them by hand.
-
-The pending detection is kept until you confirm it, cancel it, or run `detect` again. `/hs zones cancel` also clears your Zone Wand selection.
-
-## Cut part of a room away
-
-To take space out of rooms, select it and run one of these commands:
-
-```
-/hs zones cut
-/hs zones cut room <room>
-/hs zones cut door <door>
-```
-
-| Command | What it cuts |
+| Message | Fix |
 |---|---|
-| `/hs zones cut` | The selection, from every room and every door it touches. |
-| `/hs zones cut room <room>` | The selection, from that room only. |
-| `/hs zones cut door <door>` | The selection's blocks, from that door only. |
+| You're standing in room X, which is already mapped | Step into the unmapped space. |
+| No closed room found within N blocks | The fill hit 32,768 blocks (`tools.detect_max_volume`), usually through an open doorway. Close the gaps, make the openings into doors first, or raise the limit. |
+| Your feet are inside a solid block | Step off the carpet or slab into open air. |
 
-A cut splits the room's boxes around the cut. A room or a door cut down to nothing is removed. The command fails when the selection touches nothing it can cut. Windows are never cut. Remove a window instead, as described in [Windows and Spawns](Windows-and-Spawns).
+## Cut, merge, and remove
 
-## Merge rooms
-
-Merging joins rooms into one. You can merge by selection or by name.
-
-```
-/hs zones merge
-/hs zones merge <from> <into>
-```
-
-| Form | What it does |
+| Command | What it does |
 |---|---|
-| `/hs zones merge` | Merges the rooms the selection touches into the one with the largest volume. It also merges the doors the selection touches into the door with the most blocks. It needs at least two rooms or two doors. |
-| `/hs zones merge <from> <into>` | Merges room `from` into room `into`. If the two names are not both rooms, it tries them as two doors. |
+| `/hs zones cut` | Cuts the selection out of every room and door it touches. |
+| `/hs zones cut room <room>` | Cuts the selection out of one room. |
+| `/hs zones cut door <door>` | Cuts the selection's blocks out of one door. |
+| `/hs zones merge` | Merges the rooms the selection touches into the largest, and the doors it touches into the one with the most blocks. Needs at least two of either. |
+| `/hs zones merge <from> <into>` | Merges room `from` into room `into`. If they aren't both rooms, it tries them as doors. |
+| `/hs zones remove room <room>` | Deletes the room. The blocks in the world stay. |
+| `/hs zones list` | Lists every room, door, and window, such as `Room hall [start]: 2 boxes, 340 blocks`. |
 
-The merged room is a start room if any of the merged rooms was one. A merged door keeps the cost, power setting, and style of the door it merges into. A merge by selection clears the selection. A merge by name doesn't use it.
-
-## Remove a room
-
-```
-/hs zones remove room <room>
-```
-
-The room is deleted. The blocks in the world don't change.
-
-## List the map
-
-```
-/hs zones list
-```
-
-The list shows every room, door, and window. A room line looks like `Room hall [start]: 2 boxes, 340 blocks`. Door and window lines are described on [Doors and Debris](Doors-and-Debris) and [Windows and Spawns](Windows-and-Spawns).
+A room or door cut down to nothing is removed. Cuts never touch windows. A merged room is a start room if any of its parts was. A merged door keeps the cost, power setting, and style of the door it merges into.
 
 ## Undo and redo
 
-```
-/hs undo
-/hs redo
-```
+`/hs undo` takes back the last map edit and `/hs redo` puts it back. The chat names the edit, such as `Undid add room 'hall'`.
 
-`/hs undo` takes back the last map edit, and `/hs redo` puts it back. The chat says which edit, for example `Undid add room 'hall'`.
+| Recorded | Not recorded |
+|---|---|
+| Every `/hs zones` add, cut, merge, remove, set, and confirm | Blocks you place or break by hand, including door blocks |
+| The blocks a window add or remove changes | Spawn markers and machines |
+| | `/hs map import` |
 
-These edits are recorded:
-
-- Every `/hs zones` add, cut, merge, remove, and set.
-- `/hs zones confirm` after a detection.
-- The blocks that a window add or remove changes. Undoing a window add puts back whatever filled the hole.
-
-These are not recorded:
-
-- Blocks you place or break by hand, including a block broken out of a door.
-- Placing or breaking spawn markers and machines.
-- `/hs map import`.
-
-Each step puts back only the rooms, doors, windows, and blocks that step changed, so other changes made since then survive. Each dimension keeps its own history of up to 64 steps, shared by everyone editing that map. A new edit clears the redo steps. The history is kept in memory only, so a server restart clears it.
+Each step restores only what it changed, so later edits survive. Each dimension keeps up to 64 steps, shared by everyone editing it, in memory only. A new edit clears the redo steps, and a restart clears the history.
 
 ## Read the outlines
 
-While you hold the Zone Wand in your main hand, the map draws outlines for everything within 64 blocks. The range is `tools.outline_range` in the client config.
+While you hold the Zone Wand, the map draws outlines within 64 blocks (`tools.outline_range` in the client config).
 
 | What you see | What it means |
 |---|---|
-| A thin outline in one color, with faintly tinted walls | A room. Each room gets its own color, picked from its name, so it stays the same between sessions. |
-| A room's outline drawn thicker | The room your cursor points at. |
-| A green box | A box of your selection, or the box you are drawing. |
-| A yellow box | A selected box that overlaps a room. The box you are drawing also turns yellow when the cursor is on no block within reach. |
-| Light blue boxes | A pending room detection, waiting for `/hs zones confirm`. |
-| A gold outline | The blocks of a door. |
-| A thick box in a room's color | A window. It takes the color of the room it opened into when you made it. |
-| A small box in a room's color | A spawn marker, in the color of the room it feeds. A line runs from it to its window when it spawns outside one. |
-| A small white box | A spawn marker that feeds no room. The validator warns about it. |
-| A red box | A validation error at that block. |
-| An orange box | A validation warning at that block. |
+| A thin outline with faintly tinted walls | A room. Each room's color comes from its name. |
+| A thicker room outline | The room your cursor points at. |
+| A green box | A selected box, or the box you're drawing. |
+| A yellow box | A selected box that overlaps a room, or a box being drawn with no block under the cursor. |
+| Light blue boxes | A pending detection. |
+| A gold outline | Door blocks. |
+| A thick box in a room's color | A window, in the color of the room it opens into. |
+| A small box in a room's color | A spawn marker, in the color of the room it feeds. A line joins it to its window if it spawns outside one. |
+| A small white box | A spawn marker that feeds no room. |
+| A red or orange box | An error or warning from the last `/hs map validate`. |
 
-Validation boxes come from the last `/hs map validate` you ran, and they stay until you run it again. See [Validating Maps](Validating-Maps).
-
-With the `show_paths` debug rule on, you also see purple boxes on the doorway cells zombies use between rooms, and red lines along each zombie's path during a game. See [Validating Maps](Validating-Maps#watch-zombie-paths).
+With the `show_paths` debug rule on, you also see zombie paths. See [Validating Maps](Validating-Maps#watch-zombie-paths).
