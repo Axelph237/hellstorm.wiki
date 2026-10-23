@@ -29,11 +29,11 @@ Maps name guns by id, so every server that plays a map needs the guns it sells. 
 
 With `dismemberment` on, the default, Hellstorm replaces the `minecraft:zombie` renderer with its own. It uses Minecraft's model and textures, but hides lost limbs and lays crawlers face down. Husks, drowned, and modded mobs keep their own renderers.
 
-The client log says which renderer it built:
+The client log says which it did:
 
 ```
 Zombies drawn by Hellstorm's renderer, for dismemberment
-Zombies drawn by Minecraft's renderer (dismemberment is off)
+Zombies drawn by whatever else draws them (dismemberment is off)
 ```
 
 ### Entity Texture Features, Entity Model Features, and Fresh Animations
@@ -44,7 +44,7 @@ These work with dismemberment on, including Fresh Animations' zombie model. Fres
 
 Only one mod can draw zombies. To keep another mod's look, set `dismemberment = false` under `[zombies]` in `config/hellstorm-common.toml` and restart. On a server, change the server's copy too.
 
-With it off, shots don't take limbs, and Hellstorm uses Minecraft's renderer. A zombie tagged as a crawler keeps its low hitbox and slow speed, but Minecraft's renderer draws it standing.
+With it off, shots don't take limbs, and Hellstorm leaves the zombie renderer alone, so zombies are drawn by Minecraft or by whichever mod replaces it. A zombie tagged as a crawler keeps its low hitbox and slow speed, but is drawn standing.
 
 The server's copy decides whether limbs come off, and each player's copy decides how their client draws zombies. If they differ, a player can see whole, standing zombies whose hitboxes are low to the ground. Keep them the same.
 
