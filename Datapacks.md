@@ -71,12 +71,12 @@ Upgrade definitions are stricter, and any error skips the whole file. Read the l
 
 ## Item specs
 
-Crate pools and upgrades name items with an item spec, in one of two forms.
+Crate pools, upgrades, and wall-buys name items with an item spec, in one of three forms.
 
 A TacZ gun, built with full ammo:
 
 ```json
-{ "tacz_gun": "tacz:ak47", "unlimited_ammo": false, "punchable": true }
+{ "tacz_gun": "tacz:ak47", "unlimited_ammo": false, "punchable": true, "nbt": { "GunFireMode": "SEMI" } }
 ```
 
 | Field | Type | Default | What it does |
@@ -84,6 +84,7 @@ A TacZ gun, built with full ammo:
 | `tacz_gun` | id | required | The TacZ gun id. |
 | `unlimited_ammo` | boolean | `false` | Gives the gun unlimited ammo. |
 | `punchable` | boolean | `true` | Lets Dante's Toil upgrade the gun. |
+| `nbt` | object | none | NBT merged onto the built gun, as a JSON object. |
 
 Any other item:
 
@@ -98,6 +99,12 @@ Any other item:
 | `nbt` | object | none | The item's NBT as a JSON object, not an SNBT string. |
 
 JSON numbers become the smallest NBT number type that holds them, so `5` becomes `5b`. `true` and `false` become `1b` and `0b`.
+
+Or one item written as `/give` takes it, as a string: the item id, with SNBT after it if needed. Escape the quotes inside it.
+
+```json
+"lrtactical:melee{MeleeWeaponId:\"lrtactical:dagger\"}"
+```
 
 An object with `tacz_gun` is a gun spec, even if it also has `item`. If the gun or item isn't installed, the Mystery Crate refunds the roll and Dante's Toil refuses the upgrade.
 
@@ -124,7 +131,7 @@ A power-up drops from a zombie a player kills, and picking it up applies its eff
 | `name` | string | required | A lang key or plain text. Every player sees it on pickup, and next to the timer of a timed effect. |
 | `weight` | integer, 0 to 1,000,000 | `10` | Its share of random drops. 0 never drops at random, but a wave event's `last_kill_drop` can still drop it. |
 | `duration_ticks` | integer, 1 to 72,000 | `600` | How long a timed effect lasts. 20 ticks are one second. |
-| `item` | id | `minecraft:nether_star` | The item the floating pickup shows. An unknown item skips the file. |
+| `item` | item, as `/give` takes it | `minecraft:nether_star` | The item the floating pickup shows, with SNBT after the id if needed, as in `minecraft:paper{CustomModelData:7}`. An unknown item skips the file. |
 | `effect` | object | required | `{ "type": "<effect>" }`, with a type from the table below. |
 
 | Effect `type` | Timed | What it does |
@@ -317,7 +324,7 @@ Dante's Toil decides in this order:
 | `carry_over.ammo` | boolean | `false` | Copies the old gun's ammo. Only when both items are TacZ guns. |
 | `carry_over.attachments` | boolean | `false` | Copies the old gun's attachments. Only when both items are TacZ guns. |
 
-An item needs the `pap` NBT before anyone can upgrade it. A crate entry can give it, as the iron axe in the pool example above does. A `tacz_gun` spec has no `nbt` field, so a gun from a wall-buy or a crate can't carry a `punch_id` and always gets the default upgrade.
+An item needs the `pap` NBT before anyone can upgrade it. A crate entry can give it, as the iron axe in the pool example above does. A `tacz_gun` spec can carry one in its `nbt`, as in `"nbt": { "pap": { "punch_id": "mymap:ak_tier2" } }`. Without one, a gun gets the default upgrade.
 
 For a second upgrade, the result needs `pap.punchable` itself. A `tacz_gun` result is punchable unless it sets `"punchable": false`. An `item` result needs a `pap` compound in its `nbt`, with a `punch_id` for the next step.
 

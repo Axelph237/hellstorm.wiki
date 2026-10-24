@@ -109,8 +109,8 @@ Points for each action.
 
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
-| `starting_guns` | `["tacz:m1911"]` | TacZ gun ids | Guns every player starts with. |
-| `starting_items` | `["minecraft:iron_sword"]` | Item ids | Items every player starts with. |
+| `starting_guns` | `["tacz:m1911"]` | TacZ gun ids, each with optional NBT | Guns every player starts with. NBT after an id, as in `tacz:glock_17{GunFireMode:"SEMI"}`, is merged onto the gun. |
+| `starting_items` | `["minecraft:iron_sword"]` | Items as `/give` takes them | Items every player starts with: an item id, with NBT after it if needed, as in `lrtactical:melee{MeleeWeaponId:"lrtactical:dagger"}`. Inside the toml string, escape the quotes: `"lrtactical:melee{MeleeWeaponId:\"lrtactical:dagger\"}"`. |
 | `reserve_magazines` | `4` | 0 to 100 | Reserve ammo, in magazines, for every gun Hellstorm hands out. |
 | `starting_guns_unlimited_ammo` | `true` | | Gives the starting guns an endless reserve. |
 | `weapon_slots` | `2` | 1 to 9 | TacZ guns a player can carry. Off-Hand adds one. |
