@@ -1,17 +1,12 @@
 # Upgrader
 
-The upgrader is called **Dante's Toil** in game, a table with a skull and three candles. A player lays an item on it, the item burns, and an upgraded item takes its place. Its block id is `hellstorm:pap_machine`, and its commands are under `/hs upgrader`.
+The upgrader is called **Dante's Toil** in game, a table with a skull and three candles. A player lays an item on it, the item burns, and an upgraded item takes its place. Its block id is `hellstorm:pap_machine`.
 
 Place **Dante's Toil** from the creative tab. It's two blocks wide, and its candles give light level 9.
 
 ## Cost
 
-Look at the upgrader and run one of these, or use its settings screen (see [Configuration](Configuration#machine-settings)):
-
-| Command | What it does |
-|---|---|
-| `/hs upgrader cost <points>` | Sets this machine's price. |
-| `/hs upgrader cost default` | Uses `pap.default_cost`, 5000 by default. |
+Set this machine's price on its settings screen: use it as an op in creative mode, outside a game (see [Configuration](Configuration#machine-settings)). A blank cost uses `pap.default_cost`, 5000 by default.
 
 An upgrade definition's own `cost` wins over both. The prompt always shows the machine's cost.
 

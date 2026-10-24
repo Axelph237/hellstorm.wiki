@@ -6,31 +6,17 @@ Place a **Wall-Buy** (`hellstorm:wall_buy`) on the face of a wall. On a floor or
 
 ## Set what it sells
 
-Look at the wall-buy and run one of these commands, or use its settings screen (see [Configuration](Configuration#machine-settings)). Costs are whole numbers, 0 or more.
+Hold the item to sell, then use the wall-buy as an op in creative mode, outside a game, to open its settings screen (see [Configuration](Configuration#machine-settings)). To sell a TacZ gun, hold one: `/hs give <gun>` gives you any installed gun. The screen sets:
 
-| Command | What it does |
+| Setting | What it does |
 |---|---|
-| `/hs wallbuy set <cost> gun <gunId>` | Sells a TacZ gun. Tab completion lists the installed guns. |
-| `/hs wallbuy set <cost> held` | Sells copies of the item in your main hand, with its count and NBT. A gun keeps unlimited ammo if it has it. |
-| `/hs wallbuy ammo <cost> [upgradedCost]` | Sets the refill price, and the refill price for an upgraded gun. |
-| `/hs wallbuy repurchase <mode>` | Sets what buying again does. See [Repurchase modes](#repurchase-modes). |
-| `/hs wallbuy power <true\|false>` | Sets whether it sells only while the power is on. Default `false`. |
-| `/hs wallbuy describe` | Shows its settings. |
+| Sells | The held item, copied with its count and NBT. A gun keeps unlimited ammo if it has it. |
+| Cost | The price, a whole number, 0 or more. |
+| Ammo cost, Upgraded ammo | The refill price, and the refill price for an upgraded gun. Defaults: half the cost, and 4500. |
+| Buying again | What buying again does. See [Repurchase modes](#repurchase-modes). Default `refill_ammo` for a TacZ gun, `top_up` for an item that stacks, `deny` for anything else. |
+| Needs power | Whether it sells only while the power is on. Default off. |
 
-`set` keeps the power setting but resets the repurchase mode and both ammo costs to their defaults, so run it before `ammo` or `repurchase`:
-
-```
-/hs wallbuy set 1200 gun tacz:ak47
-/hs wallbuy ammo 600 4500
-```
-
-| Setting | Default after `set` |
-|---|---|
-| Ammo cost | Half the cost |
-| Upgraded ammo cost | 4500 |
-| Repurchase | `refill_ammo` for a TacZ gun, `top_up` for an item that stacks, `deny` for anything else |
-
-Vending machines use the same commands. See [Perk Machines](Perk-Machines).
+Vending machines use the same screen. See [Perk Machines](Perk-Machines).
 
 ## Repurchase modes
 
@@ -75,7 +61,8 @@ Every gun a wall-buy sells can go in the [Upgrader](Upgrader). Another item can 
 
 ```
 /give @s minecraft:iron_sword{pap:{punchable:1b,punch_id:"hellstorm:iron_sword"}}
-/hs wallbuy set 1000 held
 ```
+
+Then open the wall-buy's settings screen holding it.
 
 A purchase sends the `wall_buy` script event. See [Game Events](Game-Events).

@@ -30,6 +30,7 @@ A two-block machine faces you when you place it, with its long side across your 
 | Zone Wand | `hellstorm:zone_wand` | Selects boxes for rooms, doors, and windows. | [Getting Started](Getting-Started#select-blocks-with-the-zone-wand) |
 | Vigoraid | `hellstorm:vigoraid` | A can of the Vigoraid perk. | [Perk Machines](Perk-Machines) |
 | Load-Up | `hellstorm:load_up` | A can of the Load-Up perk. | [Perk Machines](Perk-Machines) |
+| Saint's Brew | `hellstorm:saints_brew` | A can of the Saint's Brew perk. | [Perk Machines](Perk-Machines) |
 
 ## Perks and effects
 

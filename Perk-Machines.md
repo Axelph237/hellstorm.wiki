@@ -27,20 +27,13 @@ Each perk has a potion, `minecraft:potion` with `Potion` set to the effect id, p
 /give @s minecraft:potion{Potion:"hellstorm:hellfire"}
 ```
 
-Vigoraid and Load-Up also come as cans, `hellstorm:vigoraid` and `hellstorm:load_up`. You drink a can in 1.6 seconds, like a potion. It leaves no bottle and doesn't stack.
+Vigoraid, Load-Up and Saint's Brew also come as cans, `hellstorm:vigoraid`, `hellstorm:load_up` and `hellstorm:saints_brew`. You drink a can in 1.6 seconds, like a potion. It leaves no bottle and doesn't stack.
 
 A machine can also sell anything a wall-buy can.
 
 ## Set what a machine sells
 
-A vending machine is a kind of wall-buy, so it uses the `/hs wallbuy` commands or the settings screen. Hold the drink, look at the machine, and run `set`:
-
-```
-/give @s hellstorm:load_up
-/hs wallbuy set 3000 held
-```
-
-`set` keeps the machine's power setting. Drinks don't stack, so buying again defaults to `deny`. See [Wall-Buys](Wall-Buys#repurchase-modes) for the other commands and modes.
+A vending machine is a kind of wall-buy, so it uses the wall-buy's settings screen. Hold the drink, such as `/give @s hellstorm:load_up`, and use the machine as an op in creative mode, outside a game, to open the screen; set its cost and click **Done**. Drinks don't stack, so buying again defaults to `deny`. See [Wall-Buys](Wall-Buys#repurchase-modes) for the other settings and modes.
 
 ## Buying
 
@@ -50,7 +43,7 @@ If you already have every effect a drink gives, the machine shows no prompt and 
 
 ## Perk limit
 
-You can hold `players.perk_limit` perks at once, 4 by default. At the limit, the machine still sells you a drink, but drinking it is refused with "You can only hold 4 perks" and the drink stays in your inventory.
+You can hold `players.perk_limit` perks at once, 5 by default. At the limit, the machine still sells you a drink, but drinking it is refused with "You can only hold 5 perks" and the drink stays in your inventory.
 
 - A perk you already have doesn't count, and neither do effects that aren't perks.
 - A potion with two new perks needs room for both.
@@ -62,7 +55,7 @@ Going down takes away every beneficial effect, including buffs such as Resistanc
 
 ## Lights and color
 
-The machine lights up, animates, and hums while it can sell, which means during a game and with the power on if it needs power. Turn off its power requirement with `/hs wallbuy power false`. See [Power and Traps](Power-and-Traps).
+The machine lights up, animates, and hums while it can sell, which means during a game and with the power on if it needs power. Turn off its power requirement with **Needs power** on its settings screen. See [Power and Traps](Power-and-Traps).
 
 The machine takes the color of the item it sells, and shows up to 6 copies on its shelves. Any item with a tint color works, such as potions, cans, and dyed leather armor. An item without one leaves the machine green.
 
@@ -79,7 +72,8 @@ For another color, sell a drink with a `CustomPotionColor` tag. This sells a pur
 
 ```
 /give @s hellstorm:vigoraid{CustomPotionColor:8388736}
-/hs wallbuy set 2500 held
 ```
+
+Then open the machine's settings screen holding it.
 
 A purchase sends the `perk_bought` script event when the drink is handed over, not `wall_buy`. See [Game Events](Game-Events).

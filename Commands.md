@@ -82,62 +82,9 @@ See [Validating Maps](Validating-Maps) and [Map Packs](Map-Packs).
 
 Export, import, and mode switches refuse while a game runs.
 
-## Machine commands
+## Machine settings
 
-These change the machine you look at, within 8 blocks, so a player must run them. In creative mode you can use the machine's [settings screen](Configuration#machine-settings) instead.
-
-### `/hs wallbuy`
-
-Works on a Wall-Buy or a Vending Machine. See [Wall-Buys](Wall-Buys) and [Perk Machines](Perk-Machines).
-
-| Command | What it does |
-| --- | --- |
-| `/hs wallbuy set <cost> held` | Sells the item in your main hand. |
-| `/hs wallbuy set <cost> gun <gun>` | Sells a TacZ gun. |
-| `/hs wallbuy ammo <cost> [<upgradedCost>]` | Sets the refill cost, and optionally the refill cost for an upgraded gun. |
-| `/hs wallbuy repurchase <mode>` | Sets what buying again does: `refill_ammo`, `top_up`, `duplicate`, or `deny`. |
-| `/hs wallbuy power <true\|false>` | Sets whether it needs power. |
-| `/hs wallbuy describe` | Shows its settings. |
-
-`set` resets the repurchase mode to `refill_ammo` for a TacZ gun, `top_up` for an item that stacks, and `deny` for anything else.
-
-### `/hs box`
-
-Works on a Mystery Crate location. See [Mystery Crate](Mystery-Crate).
-
-| Command | What it does |
-| --- | --- |
-| `/hs box pool <pool>` | Sets the pool the crate rolls from. |
-| `/hs box cost <points\|default>` | Sets the crate's cost. `default` uses `box.cost`. |
-| `/hs box describe` | Shows its settings. |
-
-### `/hs upgrader`
-
-Works on Dante's Toil. See [Upgrader](Upgrader).
-
-| Command | What it does |
-| --- | --- |
-| `/hs upgrader cost <points\|default>` | Sets the machine's cost. `default` uses `pap.default_cost`. |
-
-### `/hs trap`
-
-Works on a Trap Controller. `default` uses the `[traps]` server setting. See [Power and Traps](Power-and-Traps).
-
-| Command | What it does |
-| --- | --- |
-| `/hs trap name <name\|default>` | Sets the name, up to 32 characters, spaces allowed. `default` is "Trap". |
-| `/hs trap cost <points\|default>` | Sets the cost. |
-| `/hs trap active <ticks\|default>` | Sets how long the signal stays on, 1 or more. |
-| `/hs trap cooldown <ticks\|default>` | Sets the cooldown. |
-| `/hs trap power <true\|false>` | Sets whether it needs power. |
-| `/hs trap signal <strength>` | Sets the redstone signal strength, 1 to 15. |
-| `/hs trap describe` | Shows its settings. |
-
-### `/hs power`
-
-| Command | What it does |
-| --- | --- |
-| `/hs power cost <points>` | Sets what the Power Switch costs. 0 is free. |
+Wall-buys, vending machines, the Mystery Crate, Dante's Toil, trap controllers and the power switch have no commands. Set each with its settings screen: use it as an op in creative mode, outside a game. See [Configuration](Configuration#machine-settings).
 
 ## Other commands
 

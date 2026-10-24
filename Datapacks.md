@@ -225,7 +225,7 @@ The mod's one wave event, `hellstorm:hounds`, shows "Something is coming. The ho
 
 ## Mystery Crate pools
 
-A pool lists what a Mystery Crate location can give, by weight. Set a location's pool with `/hs box pool <id>`. New locations use `hellstorm:default`. See [Mystery Crate](Mystery-Crate).
+A pool lists what a Mystery Crate location can give, by weight. Set a location's pool on its settings screen. New locations use `hellstorm:default`. See [Mystery Crate](Mystery-Crate).
 
 ```json
 {
@@ -340,7 +340,7 @@ A key without a colon is in the file's namespace: in `data/mymap/hellstorm/punch
 | `item-id` | id | required | What the item becomes: an item id, or a TacZ gun id. |
 | `nbt` | object or SNBT string | none | The result's NBT. A gun gets it merged on. |
 | `name` | string | the result's own name | A lang key or plain text for the result's name. |
-| `cost` | integer, 0 or more | the machine's cost | The price. Without it, the machine's `/hs upgrader cost` applies, then `pap.default_cost`. The prompt always shows the machine's cost. |
+| `cost` | integer, 0 or more | the machine's cost | The price. Without it, the machine's own cost (set on its settings screen) applies, then `pap.default_cost`. The prompt always shows the machine's cost. |
 | `carry-over.ammo` | boolean | `false` | Copies the old gun's ammo. Only when both items are TacZ guns. |
 | `carry-over.attachments` | boolean | `false` | Copies the old gun's attachments. Only when both items are TacZ guns. |
 

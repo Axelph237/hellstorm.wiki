@@ -10,14 +10,7 @@ Outside a game, every location shows a closed crate. When a game's lobby opens, 
 
 ## Set a location's pool and cost
 
-Each location has its own pool and cost. Look at the crate and run one of these, or use its settings screen (see [Configuration](Configuration#machine-settings)):
-
-| Command | What it does |
-|---|---|
-| `/hs box pool <id>` | Sets the pool this location rolls from. Default `hellstorm:default`. |
-| `/hs box cost <points>` | Sets this location's price. |
-| `/hs box cost default` | Uses `box.cost`, 950 by default. |
-| `/hs box describe` | Shows the location's settings. |
+Each location has its own pool and cost, set on its settings screen: use it as an op in creative mode, outside a game (see [Configuration](Configuration#machine-settings)). The pool defaults to `hellstorm:default`, and a blank cost uses `box.cost`, 950 by default.
 
 ## Pools
 

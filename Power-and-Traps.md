@@ -4,7 +4,7 @@ A map can have a power switch that players pay to turn on, and traps that player
 
 ## The power switch
 
-Place a **Power Switch** (`hellstorm:power_switch`) like a lever. It's free by default. To charge for it, look at it and run `/hs power cost <points>`, or use its settings screen (see [Configuration](Configuration#machine-settings)). A map can have more than one switch.
+Place a **Power Switch** (`hellstorm:power_switch`) like a lever. It's free by default. To charge for it, set its cost on its settings screen: use it as an op in creative mode, outside a game (see [Configuration](Configuration#machine-settings)). A map can have more than one switch.
 
 In a game, a player buys the switch like any machine. The power then stays on for the rest of the game. Every switch in the map flips on, a generator starts up at the switch, and everyone sees "The power is on". After that the switch refuses with "The power is already on".
 
@@ -17,9 +17,9 @@ A map with no power switch has the power on from the start.
 | Machine | Needs power |
 |---|---|
 | [Upgrader](Upgrader) | Always. |
-| [Vending machine](Perk-Machines) | By default. Change it with `/hs wallbuy power`. |
-| Trap | By default. Change it with `/hs trap power`. |
-| [Wall-buy](Wall-Buys) | Only if you set it with `/hs wallbuy power`. |
+| [Vending machine](Perk-Machines) | By default. Change it with **Needs power** on its settings screen. |
+| Trap | By default. Change it with **Needs power** on its settings screen. |
+| [Wall-buy](Wall-Buys) | Only if you turn on **Needs power** on its settings screen. |
 | [Door or debris](Doors-and-Debris) | Only if you set it with `/hs zones set door <door> power true`. |
 | [Mystery Crate](Mystery-Crate) | Never. |
 
@@ -39,34 +39,22 @@ Zombies killed by a trap pay no points and drop no power-ups. When the game ends
 
 ### Trap settings
 
-Look at the controller and run these, or use its settings screen. `default` makes the trap follow the [server config](Configuration) value, even if it changes later. Times are in ticks, 20 to a second.
+Set them on the controller's settings screen: use it as an op in creative mode, outside a game, with an empty hand or an item that isn't a block (using it with a block changes its look instead, see [Disguise a trap](#disguise-a-trap)). A blank value makes the trap follow the [server config](Configuration) value, even if it changes later. Times are in ticks, 20 to a second.
 
-| Command | Default | Limits |
+| Setting | Default | Limits |
 |---|---|---|
-| `/hs trap name <text\|default>` | "Trap" | 1 to 32 characters, spaces allowed |
-| `/hs trap cost <points\|default>` | `traps.default_cost`, 1000 | 0 or more |
-| `/hs trap active <ticks\|default>` | `traps.default_active_ticks`, 200 | 1 to 72000 |
-| `/hs trap cooldown <ticks\|default>` | `traps.default_cooldown_ticks`, 600 | 0 to 72000 |
+| Name | "Trap" | 1 to 32 characters, spaces allowed |
+| Cost | `traps.default_cost`, 1000 | 0 or more |
+| Active (ticks) | `traps.default_active_ticks`, 200 | 1 to 72000 |
+| Cooldown (ticks) | `traps.default_cooldown_ticks`, 600 | 0 to 72000 |
+| Needs power | on | |
+| Signal (1-15) | 15 | 1 to 15 |
 
-Larger values are refused.
-| `/hs trap power <true\|false>` | `true` | |
-| `/hs trap signal <strength>` | 15 | 1 to 15 |
-| `/hs trap describe` | | Shows the settings and current phase. |
-
-To open the settings screen, use the trap with an empty hand or an item that isn't a block. Using it with a block changes its look instead (see [Disguise a trap](#disguise-a-trap)).
+Larger values are refused. Anyone else who uses the controller outside a game sees its settings and current phase in chat.
 
 ### Redstone output
 
-While active, the controller sends its signal strength out of every side and strongly powers the blocks it touches, so dust, lamps, and parts beside those blocks get the signal too. The signal stays on for the whole active time, like a held button. A dispenser fires only once when its signal turns on, so to fire it repeatedly, have the trap switch on a redstone clock. Lower `/hs trap signal` to limit how far dust carries the signal.
-
-### Example
-
-```
-/hs trap name Fire Pit
-/hs trap cost 1000
-/hs trap active 200
-/hs trap cooldown 600
-```
+While active, the controller sends its signal strength out of every side and strongly powers the blocks it touches, so dust, lamps, and parts beside those blocks get the signal too. The signal stays on for the whole active time, like a held button. A dispenser fires only once when its signal turns on, so to fire it repeatedly, have the trap switch on a redstone clock. Lower its signal strength to limit how far dust carries the signal.
 
 While you hold a map tool such as the Zone Wand, nearby traps get an outline. It's green when ready, red while active, and orange while cooling down.
 

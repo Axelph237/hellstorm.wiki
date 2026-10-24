@@ -114,7 +114,7 @@ Points for each action.
 | `reserve_magazines` | `4` | 0 to 100 | Reserve ammo, in magazines, for every gun Hellstorm hands out. |
 | `starting_guns_unlimited_ammo` | `true` | | Gives the starting guns an endless reserve, shown as ∞ on the ammo HUD. |
 | `weapon_slots` | `2` | 1 to 9 | TacZ guns a player can carry. Off-Hand adds one. |
-| `perk_limit` | `4` | 0 to 64 | The most perks a player can hold. |
+| `perk_limit` | `5` | 0 to 64 | The most perks a player can hold. |
 | `max_players` | `4` | 1 to 64 | The most players in one game. |
 | `reconnect_grace_ticks` | `1200` | 0 to 72000 | How long a disconnected player keeps their place, points, and perks. |
 | `knockback_reduction` | `0.85` | 0.0 to 1.0 | The share of knockback removed. 1 removes it all. |
@@ -249,17 +249,17 @@ The map's edit or play mode is also saved with the world. See [Getting Started](
 
 ## Machine settings
 
-Each machine stores its own settings, and map packs keep them. Set them with the machine's `/hs` command or its settings screen.
+Each machine stores its own settings, and map packs keep them. Set them with the machine's settings screen; machines have no commands.
 
 To open the screen, use the machine as an op in creative mode, outside a game. Click **Done** to save. If the server refuses the settings, the screen stays open and says why. Anyone else who uses a machine outside a game sees its settings in chat.
 
-| Machine | What the screen sets | Command |
-| --- | --- | --- |
-| Wall-Buy and Vending Machine | The item it sells (the item in your hand), cost, whether it needs power, what buying again does, and the ammo costs | `/hs wallbuy` |
-| Mystery Crate | The pool and the cost. A blank cost uses `box.cost`. | `/hs box` |
-| Dante's Toil | The cost. A blank cost uses `pap.default_cost`. | `/hs upgrader` |
-| Trap Controller | Name, cost, whether it needs power, active time, cooldown, and signal strength. A blank value uses the `[traps]` default. | `/hs trap` |
-| Power Switch | The cost. 0 is free. | `/hs power` |
+| Machine | What the screen sets |
+| --- | --- |
+| Wall-Buy and Vending Machine | The item it sells (the item in your hand), cost, whether it needs power, what buying again does, and the ammo costs |
+| Mystery Crate | The pool and the cost. A blank cost uses `box.cost`. |
+| Dante's Toil | The cost. A blank cost uses `pap.default_cost`. |
+| Trap Controller | Name, cost, whether it needs power, active time, cooldown, and signal strength. A blank value uses the `[traps]` default. |
+| Power Switch | The cost. 0 is free. |
 
 ## Per-map game settings
 
