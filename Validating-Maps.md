@@ -25,7 +25,6 @@ The validator also runs on these commands:
 | `no_start_zone` | No room is marked as a start room | Run `/hs zones set room <room> start true`. |
 | `zone_overlap` | Rooms A and B overlap | Cut the shared space out of one room with `/hs zones cut room <room>`. The position is a corner of the overlap. This only comes from map data edited outside the game. |
 | `unreachable_zone` | Room X can't be reached from a start room | Connect it with a doorway or a door. Rooms behind doors count as reachable. Run `/hs map paths` to see connections. |
-| `loophole` | Loophole found between A and B at (x, y, z) | The rooms are joined without their door. Close the gap at the position, shrink the room boxes, or put a door in the second opening. See [Doors and Debris](Doors-and-Debris#the-loophole-error). |
 | `empty_door` | Door X has no blocks | Add blocks with `/hs zones add door <door>`, or remove the door. This only comes from map data edited outside the game. |
 | `door_not_between_zones` | Door X must stand between two rooms, but it borders none, or borders only A | Draw or extend rooms so one on each side comes within 2 blocks of the door. |
 | `window_too_large` | Window X is WxH, over the WxH limit | The limits were lowered, or the map came from a server with higher ones. Raise `windows.max_width` and `windows.max_height`, or rebuild the window smaller. |
@@ -35,6 +34,7 @@ The validator also runs on these commands:
 
 | Code | Message | Fix |
 |---|---|---|
+| `loophole` | Loophole found between A and B at (x, y, z) | The rooms are joined without their door. Close the gap at the position, raise a low wall to two blocks, or put a door in the second opening. See [Doors and Debris](Doors-and-Debris#the-loophole-warning). |
 | `split_start_zone` | Start room X has N standing spots players can't walk to from the rest of it | Players spawn only in the largest group of spots. Cut the stray box, usually drawn past a wall, or connect the parts. |
 | `closed_door_gap` | Rooms A and B are only joined through a closed door | The only way through is a closed iron door, fence gate, or trapdoor, which zombies can't open. Open it, remove it, or make it a Hellstorm door. See [Doors and Debris](Doors-and-Debris#vanilla-doors-that-arent-hellstorm-doors). |
 | `spawn_outside_zone` | Spawn marker isn't inside a room or in front of a window | Move it into a room, or within 6 blocks in front of a window. See [Windows and Spawns](Windows-and-Spawns). |

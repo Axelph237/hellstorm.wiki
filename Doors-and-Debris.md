@@ -61,16 +61,16 @@ When the game ends, every door comes back exactly as it was, block contents incl
 | Wooden doors | Always open. Two rooms joined by one are connected. |
 | Iron doors, fence gates, and trapdoors | Passable only while open. If a closed one is the only way between two rooms, the validator warns. |
 
-## The loophole error
+## The loophole warning
 
 ```
-ERROR: Loophole found between hall and lab at (3, 64, 9)
+WARNING: Loophole found between hall and lab at (3, 64, 9)
 ```
 
-The two rooms are already joined without the door, so buying it unlocks nothing. The position is where a zombie can cross. Usual causes:
+The two rooms are already joined without the door, so buying it unlocks nothing. The game still starts. The position is where a zombie can cross. Usual causes:
 
 - A gap above or beside the door.
-- Room boxes drawn taller than the wall between them, so they meet over the top.
+- A wall only one block high between rooms whose boxes touch. Players and zombies jump it.
 - A second doorway between the same rooms with no door in it.
 
-Close the gap, shrink the boxes to stop at the wall, or put a door in the second doorway. A room also reachable the long way, through a third room, is not a loophole. `/hs map paths` shows every connection. See [Validating Maps](Validating-Maps) for the other door errors.
+Close the gap, raise the wall to two blocks, or put a door in the second doorway. A room also reachable the long way, through a third room, is not a loophole. `/hs map paths` shows every connection. See [Validating Maps](Validating-Maps) for the other door errors.
