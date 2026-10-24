@@ -65,7 +65,7 @@ A machine's prompt shows its price, in red when you can't afford it. A refused p
 
 ## Health
 
-Vanilla regeneration is off, and your food stays at 17 so you can always sprint. After 4 seconds without damage (`downs.regen_delay_ticks`), you heal 4 health a second (`downs.regen_per_second`). You take 15% of the usual knockback (`players.knockback_reduction`).
+Vanilla regeneration is off, and your food stays at 17 so you can always sprint. After 4 seconds without damage (`downs.regen_delay_ticks`), you heal 4 health a second (`downs.regen_per_second`). You take 15% of the usual knockback (`players.knockback_reduction`). Teammates can't hurt you unless the server turns on friendly fire (`players.friendly_fire`).
 
 ## Downs and revives
 

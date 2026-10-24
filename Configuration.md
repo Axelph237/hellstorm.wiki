@@ -118,6 +118,7 @@ Points for each action.
 | `max_players` | `4` | 1 to 64 | The most players in one game. |
 | `reconnect_grace_ticks` | `1200` | 0 to 72000 | How long a disconnected player keeps their place, points, and perks. |
 | `knockback_reduction` | `0.85` | 0.0 to 1.0 | The share of knockback removed. 1 removes it all. |
+| `friendly_fire` | `false` | `true` or `false` | Whether players in a game can hurt each other, by gun, melee, or blast. Your own blast hurts you either way. |
 
 ### `[doors]`
 
