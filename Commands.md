@@ -1,6 +1,6 @@
 # Commands
 
-Every Hellstorm command starts with `/hs`.
+Every Hellstorm command starts with `/hs`. `/hsz` is short for `/hs zones`: `/hsz add room hall` is `/hs zones add room hall`.
 
 ## Who may run them
 
@@ -55,6 +55,7 @@ These build the map's rooms, doors, and windows. An add, cut, or merge that uses
 | `/hs zones list` | No | Lists the map's rooms, doors, and windows. |
 | `/hs zones detect <room>` | Yes | Previews the closed, unmapped space you stand in as part of the room, up to `tools.detect_max_volume` blocks. |
 | `/hs zones confirm` | Yes | Adds the previewed space to its room. |
+| `/hs zones desel` | Yes | Clears your Zone Wand selection. |
 | `/hs zones cancel` | Yes | Clears your selection and any preview. |
 
 A merged room is a start room if either room was. A merged door keeps the cost, power setting, and style of `into`.

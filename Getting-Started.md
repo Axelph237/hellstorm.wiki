@@ -29,14 +29,14 @@ The Zone Wand and every `/hs` command that edits the map need operator permissio
 
 Rooms, doors, and windows all start from a Zone Wand selection.
 
-1. Right-click a block for the first corner. The corner is the block you look at, not the air in front of it.
-2. Right-click a second block. The box between the two corners, both included, joins the selection.
+1. Right-click a block for the first corner. The corner is the space just above the block you look at, so clicking the floor puts the corner in the air over it. Sneak and right-click to take the block you look at itself, such as a wall or a ceiling. The click never uses the block: no door opens and no lever flips.
+2. Right-click a second time. The box between the two corners, both included, joins the selection.
 3. Click more pairs to add more boxes. A box merges with a selected box when it sits beside it at the same size across, or when one is inside the other. Otherwise it stays separate, so an L-shaped area takes two pairs of clicks.
 
-The wand reaches 32 blocks (`tools.reach`). Each player has their own selection, and it isn't saved. These clear it:
+The wand reaches 32 blocks (`tools.reach`). `/hsz` is short for `/hs zones`, so `/hsz add room hall` is `/hs zones add room hall`. Each player has their own selection, and it isn't saved. These clear it:
 
 - A successful add, cut, or selection merge.
-- Sneaking and right-clicking with the wand, or `/hs zones cancel`.
+- `/hs zones desel` (or `/hsz desel`), or `/hs zones cancel`, which also drops a detection preview.
 - Logging out or changing dimension.
 
 `/hs map export` uses the selection but leaves it in place.

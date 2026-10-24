@@ -19,7 +19,7 @@ A new name creates the room. An existing name adds the boxes to it, which is how
 ### What to put in a room
 
 - Include the air where players stand. A player is in a room when the block at their feet is in one of its boxes.
-- Corners are the blocks you click, so clicking the floor and ceiling takes them into the room. Two rooms that share a wall can't both take it.
+- A click puts the corner above the block you click, so clicking the floor starts the room in the air over it. Sneak-click to take a block itself, such as the ceiling. Two rooms that share a wall can't both take it.
 - Two rooms connect where a player or zombie can walk from one to the other: where their boxes touch, or through a gap of up to 2 steps that belong to no room, such as a doorway (`map.max_passage_gap`). Walking means stepping, jumping up one block, or dropping down. Open air doesn't count: a wall two blocks high, or a fence, keeps two rooms apart even when their boxes reach above it. Ladders and other climbing aren't checked, so don't leave one over a wall.
 - A door's blocks may sit inside a room. A closed door always counts as a wall.
 
