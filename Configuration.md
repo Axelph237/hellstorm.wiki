@@ -42,7 +42,7 @@ Forge reloads the file when you save it. A game reads the sections from `[rounds
 
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
-| `max_passage_gap` | `2` | 0 to 8 | Two rooms connect when a mob can walk between them in at most this many steps outside any room, such as a doorway. Validation, `/hs map paths`, and pathfinding use it. |
+| `max_passage_gap` | `2` | 0 to 8 | Two rooms connect when a mob can walk between them in at most this many steps outside any room, such as a doorway. Validation and `/hs map paths` use it. |
 
 ### `[export]`
 
@@ -241,7 +241,7 @@ Debug rules are saved with the world, like gamerules, and set with [`/hs debug`]
 | Rule | Default | What it does |
 | --- | --- | --- |
 | `show_errors` | `true` | Sends script errors to ops' chat as well as the log. |
-| `show_paths` | `false` | While you hold the Zone Wand, shows each zombie's path and the doorways it uses. |
+| `show_paths` | `false` | While you hold the Zone Wand, shows each zombie's path and where rooms connect. |
 | `no_zombies` | `false` | Games spawn no zombies, so rounds don't end. |
 
 The map's edit or play mode is also saved with the world. See [Getting Started](Getting-Started#edit-mode-and-play-mode).

@@ -51,17 +51,15 @@ The first two upgrader warnings check every item the mod hands out. "Source" is 
 
 ## See how rooms connect
 
-`/hs map paths` lists every pair of rooms that zombies can move between, treating unbought doors as shut.
+`/hs map paths` lists every pair of rooms that connect, treating unbought doors as shut.
 
 | Line | Color | Meaning |
 |---|---|---|
-| `a <-> b: through doorway (x, y, z)` | Green | Connected through a doorway outside both rooms. |
-| `a <-> b: through (x, y, z) / (x, y, z)` | Green | The boxes touch, and zombies cross between those cells. |
-| `a <-> b: connected, but no walkable 1x2 crossing (too low, too narrow, or no floor)` | Red | A zombie one block wide and two tall can't cross. |
+| `a <-> b: through (x, y, z)` | Green | Connected. A walker first crosses into the other room at that cell. |
 | `a <-> b: only through a closed door at (x, y, z)` | Gold | Only a closed iron door, fence gate, or trapdoor joins them. |
 
 Rooms joined only by a Hellstorm door don't appear. A listed pair that also has a door between them is a loophole. With no connections, the command says `No room connects to another`.
 
 ## Watch zombie paths
 
-`/hs debug show_paths true` turns on path drawing, saved with the world. While you hold the Zone Wand, purple boxes mark the doorway cells zombies use, and during a game red lines show each zombie's path. Turn it off with `/hs debug show_paths false`.
+`/hs debug show_paths true` turns on path drawing, saved with the world. While you hold the Zone Wand, purple boxes mark where rooms connect, one cell for each pair. During a game, red lines show each zombie's path: to you, or to a point on the way when you're far off. Turn it off with `/hs debug show_paths false`.

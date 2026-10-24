@@ -79,7 +79,7 @@ With `false`, a mob that spawns at a window climbs in without tearing the boards
 
 ### `navigation`
 
-- `flow` steers the mob on the game's shared paths, so crowds spread out and don't get stuck on each other.
+- `flow` walks the mob on Minecraft's pathfinding, with Hellstorm's checks for trapdoors, door frames, and unbought doors. When the player is far away, the mob is guided along the shortest walk.
 - `vanilla` keeps the mob's own pathfinding, which finds a new path every 10 ticks.
 
 Mobs that don't walk, such as fliers and swimmers, always use their own navigation. Every game mob gets a follow range of 128 blocks and targets players at any distance, through walls.

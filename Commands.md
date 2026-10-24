@@ -72,7 +72,7 @@ See [Validating Maps](Validating-Maps) and [Map Packs](Map-Packs).
 | Command | What it does |
 | --- | --- |
 | `/hs map validate` | Lists the map's errors and warnings. A player who runs it sees them marked in the world while holding a map tool. |
-| `/hs map paths` | Lists which rooms connect, and where a zombie crosses. Also lists connections only a closed door makes. |
+| `/hs map paths` | Lists which rooms connect, and where a walker crosses. Also lists connections only a closed door makes. |
 | `/hs map export <name> [force]` | Saves the map as `hellstorm/maps/<name>.zip`. `force` exports even with errors. |
 | `/hs map import <name> [<pos>] [replace]` | Places the pack in this world. `pos` sets its corner and defaults to where it was exported from. Add `replace` if the world already has a map. |
 | `/hs map packs` | Lists the packs in `hellstorm/maps/`. |
