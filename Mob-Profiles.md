@@ -94,7 +94,7 @@ Whatever its profile, a mob the game spawns:
 
 - Targets the living players in its game.
 - Never despawns and doesn't pick up items.
-- Drops no items and no experience.
+- Drops no items and no experience, including anything another mod adds to its drops. A mob it leaves behind when it dies, such as a slime's young or a mod's head, belongs to the game too. That mob drops nothing and is removed when the game ends.
 - Doesn't burn in daylight and takes no fire damage.
 - Has the entity tag `hellstorm_game`.
 
@@ -185,7 +185,7 @@ Both states are tags in the zombie's `ForgeData` compound. They save with the zo
 | `hellstorm_crawler` | compound | Makes the zombie a crawler. |
 | `hellstorm_crawler.speed_multiplier` | float | Multiplies the crawler's speed. Always set it, because a crawler without it reads 0 and can't move. |
 | `hellstorm_limbs` | byte | The lost limbs, as a sum of left arm 1, right arm 2, left leg 4, right leg 8. |
-| `hellstorm_runner` | boolean | Makes the mob a runner, 1.2 times as fast. Works on any mob. |
+| `hellstorm_runner` | boolean | Makes the mob a runner, moving at least as fast as a walking player. Works on any mob. |
 | `hellstorm_scale` | float | The mob's size, as the profile's `scale` sets it. Works on any mob. |
 
 A crawler's hitbox is 0.6 by 0.6 blocks, and it's drawn face down. `13b` is the left arm and both legs. A lost leg in `hellstorm_limbs` only changes the look. Only `hellstorm_crawler` makes a zombie crawl.

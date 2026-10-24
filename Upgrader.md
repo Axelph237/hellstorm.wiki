@@ -70,21 +70,21 @@ The gun comes out full, named "Upgraded" plus its name. It can be upgraded `pap.
 
 ## Upgrade definitions
 
-To upgrade an item that isn't a TacZ gun, or turn a gun into something else, write an upgrade definition at `data/<namespace>/hellstorm/punch/<name>.json` and put its id in the item's `pap.punch_id`. The mod ships `hellstorm:iron_sword`, which turns an iron sword into a diamond sword with Sharpness III for 2500 points:
+To upgrade an item that isn't a TacZ gun, or turn a gun into something else, add an entry to an upgrade file in `data/<namespace>/hellstorm/punch/` and put its id in the item's `pap.punch_id`. The mod ships `hellstorm:iron_sword`, which turns an iron sword into a diamond sword with Sharpness III for 2500 points:
 
 ```json
 {
-  "result": {
-    "item": "minecraft:diamond_sword",
-    "nbt": { "Enchantments": [ { "id": "minecraft:sharpness", "lvl": 3 } ] }
-  },
-  "name": "item.hellstorm.punch.iron_sword",
-  "cost": 2500
+  "iron_sword": {
+    "item-id": "minecraft:diamond_sword",
+    "nbt": { "Enchantments": [ { "id": "minecraft:sharpness", "lvl": 3 } ] },
+    "name": "item.hellstorm.punch.iron_sword",
+    "cost": 2500
+  }
 }
 ```
 
-See [Datapacks](Datapacks#upgrades) for every field and for chaining upgrades.
+See [Datapacks](Datapacks#upgrades) for every field and for chaining upgrades. An upgrade file's `defaults` can also change every upgraded gun of one class, such as every pistol. See [Gun class defaults](Datapacks#gun-class-defaults).
 
-At server start and after `/reload`, Hellstorm checks every punchable item the mod hands out for a missing definition or upgrade. It logs problems, shows operators a summary when they join, and `/hs map validate` lists them as warnings. See [Validating Maps](Validating-Maps).
+At server start and after `/reload`, Hellstorm checks every punchable item the mod hands out for a missing definition or upgrade. It also checks every upgrade file for bad entries, results that aren't installed, and unknown gun classes. It logs problems, shows operators a summary when they join, and `/hs map validate` lists them as warnings. See [Validating Maps](Validating-Maps).
 
 Other settings are in the [server config](Configuration). Putting an item in sends the `upgrader_used` script event. See [Game Events](Game-Events).

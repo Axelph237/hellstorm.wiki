@@ -50,7 +50,7 @@ The prompt shows the style and price, such as `Door [750]`, or `No power` if it 
 | Wait for the game to start | You're in the lobby or countdown. |
 | That door is already open | Someone bought it. |
 
-When it opens, the real blocks vanish at once with no drops, and the doorway is open. Copies of the blocks rise a block, swell, and shrink to nothing about a second later, on the peak of the impact sound. Debris also throws block-break particles. The rooms behind unlock, their spawn markers start spawning, and zombies can path through.
+When it opens, the real blocks vanish at once with no drops, and the doorway is open. Copies of the blocks rise a block, swell, and shrink to nothing about a second later, on the peak of the impact sound. Debris also throws block-break particles. The rooms behind unlock, and zombies can path through. Their spawn markers start spawning once a player walks in (see [Windows and Spawns](Windows-and-Spawns#when-a-marker-spawns)).
 
 When the game ends, every door comes back exactly as it was, block contents included. If the server stops mid-game, the next game restores the doors first.
 

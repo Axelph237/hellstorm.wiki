@@ -44,7 +44,7 @@ A vending machine is a kind of wall-buy, so it uses the `/hs wallbuy` commands o
 
 ## Buying
 
-Look at the machine and press the use key. The prompt shows the drink and price, such as "Vigoraid [2500]", or "No power". The machine charges you at once, shakes for 1.6 seconds, and puts the drink in your inventory. While it vends, other players get "The machine is busy". If your inventory fills up meanwhile, you get your points back.
+Look at the machine and press the use key. The prompt shows the drink and price, such as "Vigoraid [2500]", or "No power". The machine charges you at once, shakes silently for 1.6 seconds, and puts the drink in your inventory. While it vends, other players get "The machine is busy". If your inventory fills up meanwhile, you get your points back.
 
 If you already have every effect a drink gives, the machine shows no prompt and refuses with a message such as "You already have Vigoraid".
 

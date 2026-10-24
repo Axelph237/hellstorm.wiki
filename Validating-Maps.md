@@ -43,8 +43,11 @@ The validator also runs on these commands:
 | `mob_too_big_for_window` | Mob profile P (WxH) can't fit through window X (WxH) | That [profile](Mob-Profiles) never spawns at this window. Enlarge the window or accept it. |
 | `pap_unknown_punch_id` | Source: item is punchable, but its punch_id names no upgrade definition | The [upgrader](Upgrader) refuses the item. Fix the `punch_id` or add the definition. See [Datapacks](Datapacks). |
 | `pap_no_upgrade_path` | Source: item is punchable, but it is not a TacZ gun and has no punch_id | Give it a `punch_id`, or stop marking it punchable. |
+| `pap_bad_entry` | upgrade file F, "K": ... | An entry in an upgrade file was skipped: bad JSON, a bad id, a bad `method`, bad NBT, or no `item-id`. Fix the entry. See [Datapacks](Datapacks#upgrades). |
+| `pap_missing_result` | upgrade definition ID: its item-id X is not an installed item or TacZ gun | The upgrader refuses items with this `punch_id`. Fix the id, or install the mod or gun pack. |
+| `pap_unknown_gun_class` | upgrade defaults: "C" is not the class of any installed TacZ gun (they are ...) | No gun gets this default. Use one of the listed classes. |
 
-The two upgrader warnings check every item the mod hands out. "Source" is one of `upgrade definition <id>`, `players.starting_guns`, `players.starting_items`, `wall-buy` (with its position), or `Mystery Crate pool <id>`. The server also logs these at startup and after `/reload`, and operators see a count and the first five when they log in.
+The first two upgrader warnings check every item the mod hands out. "Source" is one of `upgrade definition <id>`, `players.starting_guns`, `players.starting_items`, `wall-buy` (with its position), or `Mystery Crate pool <id>`. The server also logs these at startup and after `/reload`, and operators see a count and the first five when they log in.
 
 ## See how rooms connect
 

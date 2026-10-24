@@ -57,7 +57,7 @@ Zombies break in through windows, tearing off a board every 1.5 seconds (`window
 | A kill | 60 | `economy.kill` |
 | A headshot kill | 100 | `economy.headshot_kill` |
 | A melee kill | 130 | `economy.melee_kill` |
-| A board rebuilt | 10, up to 500 a round | `economy.repair`, `economy.repair_cap_per_round` |
+| A board rebuilt | 10, up to 100 a window and 500 a round | `economy.repair`, `economy.repair_cap_per_window`, `economy.repair_cap_per_round` |
 
 The killing hit pays only the kill amount. Double Points doubles everything here. Kills by a trap, a fall, or a Nuke pay nothing.
 
@@ -131,7 +131,7 @@ Datapacks can add other special rounds or turn this one off. See [Datapacks](Dat
 
 ## Runners
 
-One zombie in ten is a runner, moving 1.2 times as fast as the rest (`rounds.runner_chance`). When a round's last zombie is the only one left, it becomes a runner too. A crawler can be a runner: it moves at 0.8 times 1.2, or 0.96, of a walker's speed.
+One zombie in ten is a runner (`rounds.runner_chance`). A runner moves as fast as a walking player, about 4.3 blocks a second, unless its round already makes it faster. From round 9, every zombie is about that fast. When a round's last zombie is the only one left, it becomes a runner too. A crawler can be a runner: it moves at 0.8 of a runner's speed.
 
 ## Zombies lose limbs
 
@@ -144,11 +144,12 @@ Only gunshots take limbs, and only from plain `minecraft:zombie` mobs. Server ow
 
 ## Music and sounds
 
-- A funeral chant plays when the game starts, and a sound plays at the start and end of each round.
-- About 90 seconds in, give or take 45, a quiet ambient track starts, and another follows after a similar gap. There are four, and none plays twice in a row. They use the Ambient/Environment slider.
+- A funeral chant plays quietly when the game starts, and a sound plays at the start and end of each round.
+- About 90 seconds in, give or take 45, a quiet ambient track starts, and another follows after a similar gap. There are four, and none plays twice in a row. They use the Music slider. Minecraft's own music stops while one plays, and doesn't start over it.
 - A dropped power-up makes a sound where it lands. Collecting one plays a growl and a roar to everyone.
 - When the Mystery Crate moves, a laugh and wailing play where it was.
 - Turning the power on plays a metal door and a generator at the switch.
+- A zombie tearing a board off makes a bang and a wooden clatter at the window, heard by everyone nearby.
 - Rebuilding a board and a refused purchase each play a sound only you hear.
 - While you're down you hear a heartbeat. Bleeding out tolls a bell for everyone.
 - Vending machines hum while lit. The upgrader plays an anvil and a whoosh of fire.

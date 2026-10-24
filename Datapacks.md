@@ -32,7 +32,7 @@ To ship a datapack with a map, name its folder `datapacks/<map name>`. `/hs map 
 
 ## Ids and overriding
 
-A file's id is its namespace and its path under the kind's folder, without `.json`. `data/mymap/hellstorm/mob_profiles/bosses/ogre.json` is `mymap:bosses/ogre`. Gun balance files are the exception, because their id must be the gun's id.
+A file's id is its namespace and its path under the kind's folder, without `.json`. `data/mymap/hellstorm/mob_profiles/bosses/ogre.json` is `mymap:bosses/ogre`. Gun balance files are the exception, because their id must be the gun's id. Upgrade files are the other exception: one file holds many upgrades, each with its own id (see [Upgrades](#upgrades)).
 
 To replace one of the mod's files, use the same namespace and path. `data/hellstorm/hellstorm/powerups/nuke.json` replaces the mod's Nuke. When two packs have the same file, the one with the higher priority wins, and `/datapack enable <pack> last` gives a pack the highest. The winning file replaces the other completely. Fields don't merge, so copy every field you want to keep.
 
@@ -65,7 +65,7 @@ Hellstorm logs each problem to the server log with the file's id, such as `Bad m
 | A number out of range | Logged, but the file can still load with that value. |
 | A misspelled field name, such as `min_rounds` | The field keeps its default. Nothing is logged. |
 
-Upgrade definitions are stricter, and any error skips the whole file. Read the log after every `/reload`.
+In an upgrade file, a bad entry is skipped and the rest of the file loads. Read the log after every `/reload`.
 
 `/hs map validate` also warns about mob profiles too big for a window and items Dante's Toil would refuse. See [Validating Maps](Validating-Maps).
 
@@ -301,43 +301,86 @@ An item opts in through the `pap` compound in its NBT:
 Dante's Toil decides in this order:
 
 1. An item without `pap.punchable` is refused.
-2. An item with `pap.punch_id` becomes that definition's `result`. If no definition has that id, it is refused.
+2. An item with `pap.punch_id` becomes that upgrade's `item-id`. If no definition has that id, it is refused.
 3. A TacZ gun without `punch_id` gets the default upgrade, up to `pap.max_tier` times.
 4. Anything else is refused.
 
+An upgrade file sits anywhere in `punch/`, under any name, and holds any number of upgrades. Every file is loaded. Each key is an upgrade id, except `defaults`:
+
 ```json
 {
-  "result": {
-    "item": "minecraft:netherite_axe",
-    "nbt": { "Enchantments": [ { "id": "minecraft:sharpness", "lvl": 5 } ] }
+  "axe_mk2": {
+    "item-id": "minecraft:netherite_axe",
+    "nbt": { "Enchantments": [ { "id": "minecraft:sharpness", "lvl": 5 } ] },
+    "name": "Upgraded Axe",
+    "cost": 3000
   },
-  "name": "Upgraded Axe",
-  "cost": 3000
+  "ak_tier2": {
+    "item-id": "tacz:ak47",
+    "nbt": "{pap:{punch_id:\"mymap:ak_tier3\",damage_multiplier:2.0d}}",
+    "carry-over": { "attachments": true }
+  },
+  "ak_tier3": {
+    "item-id": "tacz:ak47",
+    "nbt": { "pap": { "damage_multiplier": 4.0 }, "display": { "Lore": ["{\"text\":\"Hellfire-forged\"}"] } },
+    "carry-over": { "ammo": true, "attachments": true }
+  },
+  "defaults": {
+    "pistol": { "nbt": { "display": { "Lore": ["{\"text\":\"Upgraded in hellfire\"}"] } }, "method": "merge" },
+    "rifle": { "nbt": { "pap": { "rpm_multiplier": 1.5 } }, "method": "modify" },
+    "smg": { "nbt": { "display": {} }, "method": "remove" }
+  }
 }
 ```
 
+A key without a colon is in the file's namespace: in `data/mymap/hellstorm/punch/guns.json`, `axe_mk2` is `mymap:axe_mk2`. A key with a colon is the id as written, so a file can override `"hellstorm:iron_sword"` from any namespace. To name an upgrade `defaults`, write it with its namespace.
+
 | Field | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `result` | item spec | required | What the item becomes. |
+| `item-id` | id | required | What the item becomes: an item id, or a TacZ gun id. |
+| `nbt` | object or SNBT string | none | The result's NBT. A gun gets it merged on. |
 | `name` | string | the result's own name | A lang key or plain text for the result's name. |
 | `cost` | integer, 0 or more | the machine's cost | The price. Without it, the machine's `/hs upgrader cost` applies, then `pap.default_cost`. The prompt always shows the machine's cost. |
-| `carry_over.ammo` | boolean | `false` | Copies the old gun's ammo. Only when both items are TacZ guns. |
-| `carry_over.attachments` | boolean | `false` | Copies the old gun's attachments. Only when both items are TacZ guns. |
+| `carry-over.ammo` | boolean | `false` | Copies the old gun's ammo. Only when both items are TacZ guns. |
+| `carry-over.attachments` | boolean | `false` | Copies the old gun's attachments. Only when both items are TacZ guns. |
+
+A JSON number in `nbt` becomes the smallest NBT number type that holds it, so `5` becomes `5b`. `true` and `false` become `1b` and `0b`. For an exact type, write `nbt` as an SNBT string, such as `"{Damage:5s}"`.
+
+A TacZ gun id comes out as a full gun with ammo. It's punchable unless its `nbt` sets `pap.punchable` to `0b`. Any other item has exactly the given `nbt`.
 
 An item needs the `pap` NBT before anyone can upgrade it. A crate entry can give it, as the iron axe in the pool example above does. A `tacz_gun` spec can carry one in its `nbt`, as in `"nbt": { "pap": { "punch_id": "mymap:ak_tier2" } }`. Without one, a gun gets the default upgrade.
 
-For a second upgrade, the result needs `pap.punchable` itself. A `tacz_gun` result is punchable unless it sets `"punchable": false`. An `item` result needs a `pap` compound in its `nbt`, with a `punch_id` for the next step.
+For a second upgrade, put the next `punch_id` in the result's `nbt`, as `ak_tier2` does above. A gun result without a `punch_id` can still get the default upgrade.
 
-The mod ships one, `hellstorm:iron_sword`. It turns an iron sword into a diamond sword with Sharpness III, named "Upgraded Sword", for 2,500 points:
+### Gun class defaults
+
+`defaults` changes every TacZ gun of a class that gets the default upgrade (a gun with no `punch_id`). It runs after the default upgrade's own changes. The class is the gun's type in TacZ: `pistol`, `smg`, `rifle`, `shotgun`, `sniper`, `mg` or `rpg`, or one a gun pack adds.
+
+| Field | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `nbt` | object or SNBT string | `{}` | The NBT to apply to the gun. |
+| `method` | `merge`, `modify` or `remove` | `modify` | How to apply it. |
+
+- `merge` adds every given key, and overwrites keys the gun already has. It goes into objects on both sides, so `{ "pap": { "glow": 1 } }` adds one key to the gun's `pap`.
+- `modify` overwrites only keys the gun already has, and adds nothing.
+- `remove` removes the given keys, and ignores their values. A non-empty object removes keys inside it. Any other value, including `{}`, removes the key itself. `{ "display": {} }` takes off the gun's name.
+
+The default upgrade writes `pap.damage_multiplier`, `pap.magazine_multiplier` and `pap.rpm_multiplier` before a class default runs. A default that sets one replaces the value the default upgrade left there.
+
+When two files name the same upgrade id or gun class, the one from the datapack loaded later wins. Within one datapack, the file whose name sorts later wins. Replacing a file by its path still replaces everything in it.
+
+A bad entry is skipped, and the rest of its file still loads. The upgrade check reports it (see [Validating Maps](Validating-Maps)).
+
+The mod ships one upgrade, `hellstorm:iron_sword`, in `data/hellstorm/hellstorm/punch/iron_sword.json`. It turns an iron sword into a diamond sword with Sharpness III, named "Upgraded Sword", for 2,500 points:
 
 ```json
 {
-  "result": {
-    "item": "minecraft:diamond_sword",
-    "nbt": { "Enchantments": [ { "id": "minecraft:sharpness", "lvl": 3 } ] }
-  },
-  "name": "item.hellstorm.punch.iron_sword",
-  "cost": 2500
+  "iron_sword": {
+    "item-id": "minecraft:diamond_sword",
+    "nbt": { "Enchantments": [ { "id": "minecraft:sharpness", "lvl": 3 } ] },
+    "name": "item.hellstorm.punch.iron_sword",
+    "cost": 2500
+  }
 }
 ```
 

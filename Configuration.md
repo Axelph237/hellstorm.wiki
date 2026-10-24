@@ -71,15 +71,14 @@ The formulas follow Black Ops. [Gameplay](Gameplay#rounds) shows the numbers the
 | `intermission_ms` | `5000` | 0 to 600000 | The break between rounds, in milliseconds. |
 | `countdown_ticks` | `100` | 0 to 12000 | The countdown after `/hs game start`. |
 | `game_over_ticks` | `200` | 0 to 12000 | How long the game-over screen lasts before the map resets. |
-| `runner_chance` | `0.1` | 0.0 to 1.0 | The chance each zombie is a runner, 1.2 times as fast as the rest. The last zombie of a round always runs. See [Gameplay](Gameplay#runners). |
+| `runner_chance` | `0.1` | 0.0 to 1.0 | The chance each zombie is a runner, moving at least as fast as a walking player. The last zombie of a round always runs. See [Gameplay](Gameplay#runners). |
 
 ### `[spawning]`
 
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
-| `adjacent_hops` | `1` | 0 to 10 | Markers spawn in each player's room and in rooms this many connections away. |
 | `falloff_blocks` | `24.0` | 1.0 to 512.0 | A marker this far from the nearest player is half as likely to be picked. |
-| `min_distance` | `6.0` | 0.0 to 64.0 | Markers closer than this to a player don't spawn. |
+| `min_distance` | `6.0` | 0.0 to 64.0 | Markers closer than this to a player don't spawn, unless every marker is that close. |
 
 ### `[economy]`
 
@@ -94,6 +93,7 @@ Points for each action.
 | `melee_kill` | `130` | 0 to 100000 | A melee kill. |
 | `repair` | `10` | 0 to 100000 | Per window board. |
 | `repair_cap_per_round` | `500` | 0 to 1000000 | The most repair points one player earns in a round. |
+| `repair_cap_per_window` | `100` | 0 to 1000000 | The most repair points one player earns at any one window in a round. Past it, boards still go on there but pay nothing. |
 
 ### `[windows]`
 

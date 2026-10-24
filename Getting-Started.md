@@ -13,7 +13,7 @@ Each dimension of a world holds one map, saved with the world, and runs one game
 | Spawn markers | Blocks where zombies appear, inside a room or outside a window. | [Windows and Spawns](Windows-and-Spawns) |
 | Machines | [Wall-buys](Wall-Buys), the [Mystery Crate](Mystery-Crate), [vending machines](Perk-Machines), the [upgrader](Upgrader), and the [power switch and traps](Power-and-Traps). The map finds them once you place them. | |
 
-When a game starts, the start rooms and every room you can walk to from them without buying a door are unlocked. The rest stay locked until a door opens the way.
+When a game starts, the start rooms and every room you can walk to from them without buying a door are unlocked. The rest stay locked until a door opens the way. Zombies spawn only in the start rooms and in rooms a player has walked into.
 
 ## Create a builder world
 

@@ -63,18 +63,14 @@ A window feeds whichever room holds the block just inside its opening, so redraw
 
 ### When a marker spawns
 
-A marker spawns only when all of these are true:
+A marker spawns only in a room someone has discovered. The start rooms are discovered when the game starts. Any other room is discovered the first time a player in play walks into it, and stays discovered for the rest of the game. Buying a door doesn't discover the rooms behind it: someone has to go in. Downed players and spectators don't discover rooms.
 
-- The room it feeds is unlocked.
-- That room has a player in it, or is within 1 connection of one (`spawning.adjacent_hops`).
-- No player is within 6 blocks of the marker (`spawning.min_distance`).
-
-Markers nearer the players are picked more often, falling off over `spawning.falloff_blocks` (24). A mob too big for a window never spawns at that window's markers, and the validator warns about each window and [mob profile](Mob-Profiles) that don't fit.
+Markers within 6 blocks of a player don't spawn (`spawning.min_distance`), unless every marker is that close. Among the rest, a marker nearer the players is picked more often, falling off over `spawning.falloff_blocks` (24). A mob too big for a window never spawns at that window's markers, and the validator warns about each window and [mob profile](Mob-Profiles) that don't fit.
 
 ## Breaking in and repairing
 
 A zombie from a window marker walks to the window, picks its own column so several can work at once, and tears off one board every 30 ticks (`windows.tear_ticks`). The last board nailed on is the first torn off. With no boards left, it climbs in. Sills work, whether a full block, stair, or slab.
 
-To repair, look at the window (the prompt says `Rebuild barricade`) and hold right-click or the use key. A board goes back every 15 ticks (`windows.repair_ticks`) and pays 10 points (`economy.repair`), up to 500 per player per round (`economy.repair_cap_per_round`). Past the cap, boards still go on but pay nothing. Letting go for more than a quarter second, or turning to another window, restarts the current board.
+To repair, look at the window (the prompt says `Rebuild barricade`) and hold right-click or the use key. A board goes back every 15 ticks (`windows.repair_ticks`) and pays 10 points (`economy.repair`), up to 500 per player per round (`economy.repair_cap_per_round`). Each window also pays a player at most 100 points a round (`economy.repair_cap_per_window`). Rebuilding the same window over and over stops paying after ten boards. A different window still pays, and the next round resets them all. Past either cap, boards still go on but pay nothing. Letting go for more than a quarter second, or turning to another window, restarts the current board.
 
 Every window gets all its boards back when a game opens and when it ends, and when anyone picks up a Carpenter.
