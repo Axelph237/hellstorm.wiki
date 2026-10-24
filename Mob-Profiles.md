@@ -26,7 +26,7 @@ Profiles live at `data/<namespace>/hellstorm/mob_profiles/<name>.json`, so `data
 | `ai` | `"replace"` or `"augment"` | `"replace"` | | Whether the mob's own AI is cleared first. |
 | `nbt` | SNBT string | none | | NBT the mob spawns with. |
 | `health_multiplier` | number | `1.0` | 0.001 to 1,000 | Multiplies the round's zombie health. |
-| `speed_multiplier` | number | `1.0` | 0.001 to 100 | Multiplies the round's zombie speed. |
+| `speed_multiplier` | number | `1.0` | 0.001 to 100 | How many times as fast the mob moves as the round's zombies. |
 | `damage` | number | `4.0` | 0 to 10,000 | The damage of each melee hit. 2 is one heart. |
 | `breaks_barricades` | boolean | `true` | | Whether the mob tears boards off its window. |
 | `navigation` | `"flow"` or `"vanilla"` | `"flow"` | | How the mob finds its way to players. |
@@ -51,7 +51,7 @@ Mobs driven by a brain, such as piglins, hoglins, wardens, and villagers, always
 
 ### `health_multiplier` and `speed_multiplier`
 
-These multiply the round's zombie health and speed, which [Gameplay](Gameplay#rounds) lists. Minecraft caps max health at 1024, which zombies reach in round 30 at the default settings.
+`health_multiplier` multiplies the round's zombie health, and `speed_multiplier` is how many times as fast the mob moves as that round's zombies, both of which [Gameplay](Gameplay#rounds) lists. Minecraft caps max health at 1024, which zombies reach in round 30 at the default settings.
 
 ### `nbt`
 
@@ -133,7 +133,7 @@ A plain Minecraft zombie, and the only profile with a weight above 0. Games use 
 
 ### `hellstorm:hellhound`
 
-A wolf half again its normal size, at 1.5 times zombie speed, with 3 damage. Only the hounds round spawns it. See [Datapacks](Datapacks#the-hounds-round).
+A wolf half again its normal size, at 2.25 times zombie speed, with 3 damage. Only the hounds round spawns it. See [Datapacks](Datapacks#the-hounds-round).
 
 ```json
 {
@@ -141,7 +141,7 @@ A wolf half again its normal size, at 1.5 times zombie speed, with 3 damage. Onl
   "weight": 0,
   "ai": "replace",
   "health_multiplier": 0.0242424,
-  "speed_multiplier": 1.5,
+  "speed_multiplier": 2.25,
   "damage": 3.0,
   "scale": 1.5
 }
@@ -172,7 +172,7 @@ A zombie that crawls at 0.8 times zombie speed from the moment it spawns. Only a
 
 ## Crawlers and lost limbs
 
-A TacZ bullet that hits a game zombie's arm or leg and doesn't kill it damages that limb. Once a limb has taken 55% of the zombie's max health, it comes off. A zombie that loses a leg crawls at 0.8 of its speed. Heads and bodies stay on, and a crawler loses nothing more. Only mobs of type `minecraft:zombie` lose limbs.
+A TacZ bullet that hits a game zombie's arm or leg and doesn't kill it damages that limb. Once a limb has taken 55% of the zombie's max health, it comes off. A zombie that loses a leg crawls 0.8 times as fast. Heads and bodies stay on, and a crawler loses nothing more. Only mobs of type `minecraft:zombie` lose limbs.
 
 Server owners can turn this off with the `dismemberment` setting. See [Configuration](Configuration#zombies) and [Compatibility](Compatibility#the-zombie-renderer).
 
@@ -183,7 +183,7 @@ Both states are tags in the zombie's `ForgeData` compound. They save with the zo
 | Tag | Type | What it does |
 | --- | --- | --- |
 | `hellstorm_crawler` | compound | Makes the zombie a crawler. |
-| `hellstorm_crawler.speed_multiplier` | float | Multiplies the crawler's speed. Always set it, because a crawler without it reads 0 and can't move. |
+| `hellstorm_crawler.speed_multiplier` | float | How many times as fast the crawler moves. Left out, or not above 0, it's 0.8. |
 | `hellstorm_limbs` | byte | The lost limbs, as a sum of left arm 1, right arm 2, left leg 4, right leg 8. |
 | `hellstorm_runner` | boolean | Makes the mob a runner, moving at least as fast as a walking player. Works on any mob. |
 | `hellstorm_scale` | float | The mob's size, as the profile's `scale` sets it. Works on any mob. |
@@ -235,4 +235,4 @@ It reports three lines:
 2. The AI mode, with `(profile asked for replace)` if a brain forced `augment`, then the hitbox and the size it moves as, such as `hitbox 0.6x1.99 -> moves as 1x2`.
 3. `Fits through every window on this map`, or the windows it is too big for.
 
-The test mob differs from a game spawn. It has 20 health times `health_multiplier` and 0.23 speed times `speed_multiplier`, it uses its own navigation, and it doesn't tear boards. Like a game zombie, it drops nothing and doesn't burn. Hellstorm removes it the next time it loads from disk. A profile with an unknown entity, bad `nbt`, or an entity that isn't a mob fails with `Couldn't create <entity> (see the log)`.
+The test mob differs from a game spawn. It has 20 health times `health_multiplier` and 0.23 speed, scaled so it moves `speed_multiplier` times as fast, it uses its own navigation, and it doesn't tear boards. Like a game zombie, it drops nothing and doesn't burn. Hellstorm removes it the next time it loads from disk. A profile with an unknown entity, bad `nbt`, or an entity that isn't a mob fails with `Couldn't create <entity> (see the log)`.

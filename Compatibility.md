@@ -19,7 +19,7 @@ Hellstorm patches some TacZ classes as the game loads. A TacZ release that chang
 
 Hellstorm reads guns from TacZ's gun index, so guns from any loaded gun pack work like the default ones. They show up in command suggestions, the Mystery Crate's default pool, and Dante's Toil.
 
-- Hellstorm stores reserve ammo on the gun, so players don't carry ammo items. Guns that feed from the inventory, such as TacZ's minigun, can't use it.
+- Hellstorm stores reserve ammo on the gun, so players don't carry ammo items. Guns that feed from the inventory, such as TacZ's minigun, fire straight from that reserve and never reload, so Hellstorm gives them one more magazine of it: 150 rounds for the minigun at the default `players.reserve_magazines` of 4.
 - Hellstorm ships [gun balance](Datapacks#gun-balance) only for TacZ's default guns. Guns from other packs keep their own damage and ammo until a datapack adds balance for them.
 - A downed player draws a gun of TacZ type `pistol`, or borrows the first pistol in `players.starting_guns`.
 

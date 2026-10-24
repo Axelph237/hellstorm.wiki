@@ -47,6 +47,8 @@ Look at the controller and run these, or use its settings screen. `default` make
 | `/hs trap cost <points\|default>` | `traps.default_cost`, 1000 | 0 or more |
 | `/hs trap active <ticks\|default>` | `traps.default_active_ticks`, 200 | 1 to 72000 |
 | `/hs trap cooldown <ticks\|default>` | `traps.default_cooldown_ticks`, 600 | 0 to 72000 |
+
+Larger values are refused.
 | `/hs trap power <true\|false>` | `true` | |
 | `/hs trap signal <strength>` | 15 | 1 to 15 |
 | `/hs trap describe` | | Shows the settings and current phase. |

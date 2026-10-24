@@ -39,7 +39,7 @@ Stand inside a closed, unmapped room and let Hellstorm fill it.
 2. Check the light blue preview boxes.
 3. Run `/hs zones confirm` to add them, or `/hs zones cancel` to discard them.
 
-The fill spreads through open space from your feet. It stops at blocks with a collision box, window barricades, and existing rooms, so it takes only the air, not the walls. Carpets, slabs, and stairs are left out, so add a box over them by hand if players stand on them. A detected room isn't a start room until you set it. Running `detect` again replaces the pending preview.
+The fill spreads through open space from your feet. It stops at blocks with a collision box, window barricades, door blocks (even cobwebs or vines), and existing rooms, so it takes only the air, not the walls. Carpets, slabs, stairs and paths on the floor join the room, and you can start standing on one. A detected room isn't a start room until you set it. Running `detect` again replaces the pending preview.
 
 | Message | Fix |
 |---|---|

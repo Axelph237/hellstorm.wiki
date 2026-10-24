@@ -41,7 +41,7 @@ Each event arrives as a Lua table with an `event` field holding its name, plus t
 
 ### `game_start`
 
-The current round is still 0, so an event def with a `round_min` filter never matches it.
+It counts as round 1 for an event def's `round_min` and `round_max`, and its table has `round = 1`.
 
 | Field | Type | What it is |
 | --- | --- | --- |

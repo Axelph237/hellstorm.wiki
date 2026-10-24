@@ -12,6 +12,7 @@ A window is a one-block-thick opening in a room's outer wall, filled with barric
 
 ```
 /hs zones add window <window> [boards]
+/hs zones set window <window> boards <0-6>
 ```
 
 `window` is 1 to 32 of `a` to `z`, `0` to `9`, and `_`. `boards` is 0 to 6, default 6. The blocks become barricades with all their boards on, and the window gets an outline in its room's color. A 0-board window is an open hole with nothing to repair.

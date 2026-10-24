@@ -122,7 +122,7 @@ When drops happen:
 
 Every 5th round, from round 5, is a hound round. Fog closes in and everyone sees "Something is coming. The hounds are loose."
 
-- Only hellhounds come. They're half again the size of a wolf, move 1.5 times as fast as that round's zombies, and bite for 3.
+- Only hellhounds come. They're half again the size of a wolf, move 2.25 times as fast as that round's zombies, and bite for 3.
 - There are three quarters as many as zombies would be, spawning 1.5 times as fast.
 - They're weak: 2 health in round 5, 3.8 in round 10, 6.1 in round 15, and 9.9 in round 20.
 - The last hound drops a Max Ammo, even past the drop limit.

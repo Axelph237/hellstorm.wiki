@@ -26,9 +26,9 @@ One game runs per level, on that level's map. See [Gameplay](Gameplay).
 | --- | --- | --- |
 | `/hs game join` | Yes | Joins the game in your level, and opens a lobby if there is none. The map must be valid and in play mode. If the game has started, you spectate until the next round. |
 | `/hs game leave` | Yes | Leaves the game and gives back your inventory. The game ends when its last player leaves. |
-| `/hs game start` | No | Starts the countdown. |
+| `/hs game start` | No | Checks the map again and starts the countdown in a game rebuilt from the map as it is now, so changes made while the lobby was open count. A map with errors is refused and the lobby stays open. |
 | `/hs game stop` | No | Ends the game and gives every player their inventory back. |
-| `/hs game status` | No | Shows the phase, and each player's points, kills, and headshots. |
+| `/hs game status` | No | Shows the phase as a sentence (such as "Round 3: 12 zombies still to spawn, 4 alive"), and each player's points, kills and headshots, and whether they're alive, down, spectating, or waiting for the start. |
 
 ## `/hs zones`
 
@@ -39,6 +39,7 @@ These build the map's rooms, doors, and windows. An add, cut, or merge that uses
 | `/hs zones add room <room> [<start>]` | Yes | Adds the selection to the room, creating it if new. `start` (default `false`) applies only to a new room. |
 | `/hs zones add door <door> [<cost>]` | Yes | Adds the selection's non-air blocks to the door, creating it if new. `cost` applies only to a new door, default `doors.default_cost`. A door holds at most 256 blocks. |
 | `/hs zones add window <window> [<boards>]` | Yes | Makes the filled hole in the selection a window with `boards` boards, 0 to 6, default 6. An existing window moves and keeps its boards. |
+| `/hs zones set window <window> boards <0-6>` | Yes | Changes a window's boards and puts them on. |
 | `/hs zones cut` | Yes | Takes the selection out of every room and door it touches. |
 | `/hs zones cut room <room>` | Yes | Takes the selection out of one room. A room cut to nothing is removed. |
 | `/hs zones cut door <door>` | Yes | Takes the selection out of one door. A door with no blocks left is removed. |
@@ -74,7 +75,7 @@ See [Validating Maps](Validating-Maps) and [Map Packs](Map-Packs).
 | `/hs map validate` | Lists the map's errors and warnings. A player who runs it sees them marked in the world while holding a map tool. |
 | `/hs map paths` | Lists which rooms connect, and where a walker crosses. Also lists connections only a closed door makes. |
 | `/hs map export <name> [force]` | Saves the map as `hellstorm/maps/<name>.zip`. `force` exports even with errors. |
-| `/hs map import <name> [<pos>] [replace]` | Places the pack in this world. `pos` sets its corner and defaults to where it was exported from. Add `replace` if the world already has a map. |
+| `/hs map import <name> [<pos>] [replace]` | Places the pack in this world. `pos` sets its corner and defaults to where it was exported from. Add `replace` if the world already has a map: it takes the old map's machines, markers and barricades out first. |
 | `/hs map packs` | Lists the packs in `hellstorm/maps/`. |
 | `/hs map mode [edit\|play]` | Shows or sets the map's mode. Games can't start in edit mode. |
 

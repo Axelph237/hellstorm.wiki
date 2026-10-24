@@ -38,7 +38,7 @@ A player buys again when they already carry a matching item. A gun matches any g
 
 | Mode | Buying again |
 |---|---|
-| `refill_ammo` | Charges the ammo cost (or the upgraded ammo cost) and fills the magazine and reserve, even if they're already full. TacZ guns only. |
+| `refill_ammo` | Charges the ammo cost (or the upgraded ammo cost), fills the magazine and reserve, and chambers a round. A full gun, or one with unlimited ammo, is refused and costs nothing, and a full gun shows no prompt until it has fired. A gun that loads from ammo items gets only its magazine filled. TacZ guns only. |
 | `top_up` | Charges the full cost and brings the stack back to the sold count. Refused with "You already have a full stack" if nothing is missing. |
 | `duplicate` | Charges the full cost and gives another copy. |
 | `deny` | Refused with "You already have this". |

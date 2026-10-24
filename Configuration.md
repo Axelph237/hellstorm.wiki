@@ -185,7 +185,7 @@ These are the defaults for [traps](Power-and-Traps) that don't set their own val
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
 | `default_cost` | `1000` | 0 to 1000000 | The price. |
-| `default_active_ticks` | `200` | 1 to 12000 | How long the signal stays on. |
+| `default_active_ticks` | `200` | 1 to 72000 | How long the signal stays on. |
 | `default_cooldown_ticks` | `600` | 0 to 72000 | How long the trap waits after the signal turns off. |
 
 ### `[wave_events]`
@@ -205,7 +205,7 @@ Settings for [Lua scripts](Scripting). Only the server owner can change these, n
 | `command_permission_level` | `2` | 0 to 4 | The level script commands run at. 2 matches datapack functions. |
 | `instruction_budget` | `1000000` | 1000 to 1000000000 | Lua instructions one listener call or script load may run before it's stopped. |
 | `max_consecutive_errors` | `5` | 1 to 1000 | Failures in a row that turn a listener off for the rest of the game. |
-| `max_string_length` | `1000000` | 1000 to 100000000 | The longest string `string.rep` may build. |
+| `max_string_length` | `1000000` | 1000 to 100000000 | The longest string, in bytes, a script may build with `string.rep`, `..`, `string.format`, `string.gsub` or `table.concat`. |
 
 ## Client config
 

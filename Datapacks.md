@@ -62,10 +62,10 @@ Hellstorm logs each problem to the server log with the file's id, such as `Bad m
 | --- | --- |
 | A missing required field, a wrong type, or an unknown name (such as `"ai": "agument"`) | The file is skipped. |
 | One bad entry in a list, such as one wave effect or one crate entry | Only that entry is skipped. |
-| A number out of range | Logged, but the file can still load with that value. |
+| A number out of range | The file is skipped. |
 | A misspelled field name, such as `min_rounds` | The field keeps its default. Nothing is logged. |
 
-In an upgrade file, a bad entry is skipped and the rest of the file loads. Read the log after every `/reload`.
+In an upgrade file, only the bad entry is skipped and the rest of the file loads. Read the log after every `/reload`, or run `/hs map validate`, which lists every file the last reload skipped.
 
 `/hs map validate` also warns about mob profiles too big for a window and items Dante's Toil would refuse. See [Validating Maps](Validating-Maps).
 

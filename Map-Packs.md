@@ -43,7 +43,7 @@ The import goes into your dimension, in this order:
 
 The import fails if a game is running, if the dimension already has a map and you didn't add `replace` (one spawn marker or machine counts), or if the file isn't a usable pack.
 
-`replace` swaps the zones and machine list, but it doesn't clear the old map's blocks from the world. Import into empty space or clear them first. `/hs undo` can't undo an import.
+`replace` takes the old map's machines, spawn markers and window barricades out of the world first, then swaps the zones and machine list. Terrain and door blocks stay. A machine that isn't part of the game's map sells nothing. `/hs undo` can't undo an import.
 
 ## What a pack contains
 

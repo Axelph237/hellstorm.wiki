@@ -48,7 +48,7 @@ Each event def is one JSON file under `events/`, with any file name.
 
 Hellstorm looks for the function first as a field of the table the script returns, such as `M.on_late_round` in a script that ends with `return M`, then as a global function.
 
-`filter` checks the event's own round for `round_start`, `round_end`, `game_end`, and `wave_event_started`, and the current round for every other event. `game_start` fires at round 0, so a `round_min` filter never matches it.
+`filter` checks the event's own round for `round_start`, `round_end`, `game_end`, and `wave_event_started`, and the current round for every other event. `game_start` counts as round 1, the round it starts.
 
 Listeners added with `events.on` have priority 0 and no filter. Two listeners with the same priority run in no fixed order.
 
@@ -132,7 +132,8 @@ The `io`, `os`, `debug`, `coroutine`, `package`, and `luajava` libraries are gon
 | --- | --- | --- |
 | Instructions per listener call, or per script load with its `require`s | `scripting.instruction_budget`, 1,000,000 | Hellstorm stops it and logs `instruction budget of 1000000 exceeded (an endless loop?)`. `pcall` can't catch this. |
 | Recursion depth | | Hellstorm stops it and logs `stack overflow (runaway recursion?)`. |
-| Length of a string from `string.rep` | `scripting.max_string_length`, 1,000,000 | `string.rep` refuses. |
+| Length of a string from `string.rep`, `..`, `string.format`, `string.gsub` or `table.concat` | `scripting.max_string_length`, 1,000,000 bytes | It refuses with an error. Each `..` also costs one instruction per 64 bytes it builds. |
+| Memory | | A listener that runs the server out of memory is turned off at once. |
 | Errors in a row from one listener | `scripting.max_consecutive_errors`, 5 | Hellstorm turns the listener off for the rest of the game and logs `disabled after 5 errors in a row`. A success resets the count, and `/hs scripts reload` turns it back on. |
 
 These settings are in the `[scripting]` section of the [server config](Configuration#scripting), along with `enabled` and `command_permission_level`. A map's own settings can't change them, so a downloaded map can't raise its own permission level.
@@ -149,7 +150,6 @@ Each error names where it came from, then gives a line number and the Lua stack:
 | `event def mymap:announcer#on_round_end` | A listener bound by an event def, or the binding itself. |
 | `events.on('round_end') in mymap:main` | A listener added with `events.on`. |
 
-The line number can point at the first line of the failing function rather than the line with the mistake.
 
 ## Reload and check scripts
 
