@@ -20,6 +20,8 @@ When it ends, the game saves your inventory, effects, position, and game mode, a
 
 When you leave or the game ends, you get back exactly what was saved.
 
+In a game you can only use Hellstorm's blocks: wall-buys, machines, and the rest. Doors, trapdoors, levers, buttons, and chests don't open or move. A map's datapack can allow some blocks by adding them to the block tag `hellstorm:usable_in_game`, in `data/hellstorm/tags/blocks/usable_in_game.json`.
+
 The HUD shows the round and the zombies left at the bottom left, and every player's points at the bottom right. Your row is gold. Players who are down or spectating are grey.
 
 ## Rounds
@@ -120,19 +122,23 @@ When drops happen:
 
 Every 5th round, from round 5, is a hound round. Fog closes in and everyone sees "Something is coming. The hounds are loose."
 
-- Only hellhounds come. They move 1.5 times as fast as that round's zombies and bite for 3.
+- Only hellhounds come. They're half again the size of a wolf, move 1.5 times as fast as that round's zombies, and bite for 3.
 - There are three quarters as many as zombies would be, spawning 1.5 times as fast.
 - They're weak: 2 health in round 5, 3.8 in round 10, 6.1 in round 15, and 9.9 in round 20.
 - The last hound drops a Max Ammo, even past the drop limit.
 
 Datapacks can add other special rounds or turn this one off. See [Datapacks](Datapacks#wave-events).
 
+## Runners
+
+One zombie in ten is a runner, moving 1.2 times as fast as the rest (`rounds.runner_chance`). When a round's last zombie is the only one left, it becomes a runner too. A crawler can be a runner: it moves at 0.8 times 1.2, or 0.96, of a walker's speed.
+
 ## Zombies lose limbs
 
 A limb comes off once the gunshots that hit it add up to 55% of the zombie's max health.
 
 - A lost arm only changes how the zombie looks.
-- A lost leg makes it a crawler, 0.6 blocks tall and half as fast. Crawlers lose no more limbs.
+- A lost leg makes it a crawler, 0.6 blocks tall and moving at 0.8 of its speed. Crawlers lose no more limbs.
 
 Only gunshots take limbs, and only from plain `minecraft:zombie` mobs. Server owners can turn this off with `dismemberment` (see [Compatibility](Compatibility#the-zombie-renderer)).
 

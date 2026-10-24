@@ -30,6 +30,7 @@ Profiles live at `data/<namespace>/hellstorm/mob_profiles/<name>.json`, so `data
 | `damage` | number | `4.0` | 0 to 10,000 | The damage of each melee hit. 2 is one heart. |
 | `breaks_barricades` | boolean | `true` | | Whether the mob tears boards off its window. |
 | `navigation` | `"flow"` or `"vanilla"` | `"flow"` | | How the mob finds its way to players. |
+| `scale` | number | `1.0` | 0.1 to 10 | The mob's size: its hitbox, eye height, and how it's drawn. |
 
 ### How profiles are picked
 
@@ -83,6 +84,10 @@ With `false`, a mob that spawns at a window climbs in without tearing the boards
 
 Mobs that don't walk, such as fliers and swimmers, always use their own navigation. Every game mob gets a follow range of 128 blocks and targets players at any distance, through walls.
 
+### `scale`
+
+Multiplies the mob's hitbox and eye height, and draws it that much bigger or smaller. It works on any mob, including GeckoLib mobs. The shadow, step height, and speed stay the same. A bigger hitbox needs a bigger window: a zombie at 1.5 is 0.9 by 2.9 blocks, so it needs a 1 by 3 window. Hellstorm uses the scaled size when it picks windows and when it validates the map.
+
 ## What every game zombie gets
 
 Whatever its profile, a mob the game spawns:
@@ -128,7 +133,7 @@ A plain Minecraft zombie, and the only profile with a weight above 0. Games use 
 
 ### `hellstorm:hellhound`
 
-A wolf at 1.5 times zombie speed, with 3 damage. Only the hounds round spawns it. See [Datapacks](Datapacks#the-hounds-round).
+A wolf half again its normal size, at 1.5 times zombie speed, with 3 damage. Only the hounds round spawns it. See [Datapacks](Datapacks#the-hounds-round).
 
 ```json
 {
@@ -137,7 +142,8 @@ A wolf at 1.5 times zombie speed, with 3 damage. Only the hounds round spawns it
   "ai": "replace",
   "health_multiplier": 0.0242424,
   "speed_multiplier": 1.5,
-  "damage": 3.0
+  "damage": 3.0,
+  "scale": 1.5
 }
 ```
 
@@ -153,20 +159,20 @@ The health multiplier lets one shot kill it in the first hounds round:
 
 ### `hellstorm:crawler`
 
-A zombie that crawls at half speed from the moment it spawns. Only a wave event's `mob_override` spawns it.
+A zombie that crawls at 0.8 times zombie speed from the moment it spawns. Only a wave event's `mob_override` spawns it.
 
 ```json
 {
   "entity": "minecraft:zombie",
   "weight": 0,
   "ai": "replace",
-  "nbt": "{ForgeData:{hellstorm_crawler:{speed_multiplier:0.5f}}}"
+  "nbt": "{ForgeData:{hellstorm_crawler:{speed_multiplier:0.8f}}}"
 }
 ```
 
 ## Crawlers and lost limbs
 
-A TacZ bullet that hits a game zombie's arm or leg and doesn't kill it damages that limb. Once a limb has taken 55% of the zombie's max health, it comes off. A zombie that loses a leg crawls at half speed. Heads and bodies stay on, and a crawler loses nothing more. Only mobs of type `minecraft:zombie` lose limbs.
+A TacZ bullet that hits a game zombie's arm or leg and doesn't kill it damages that limb. Once a limb has taken 55% of the zombie's max health, it comes off. A zombie that loses a leg crawls at 0.8 of its speed. Heads and bodies stay on, and a crawler loses nothing more. Only mobs of type `minecraft:zombie` lose limbs.
 
 Server owners can turn this off with the `dismemberment` setting. See [Configuration](Configuration#zombies) and [Compatibility](Compatibility#the-zombie-renderer).
 
@@ -179,13 +185,15 @@ Both states are tags in the zombie's `ForgeData` compound. They save with the zo
 | `hellstorm_crawler` | compound | Makes the zombie a crawler. |
 | `hellstorm_crawler.speed_multiplier` | float | Multiplies the crawler's speed. Always set it, because a crawler without it reads 0 and can't move. |
 | `hellstorm_limbs` | byte | The lost limbs, as a sum of left arm 1, right arm 2, left leg 4, right leg 8. |
+| `hellstorm_runner` | boolean | Makes the mob a runner, 1.2 times as fast. Works on any mob. |
+| `hellstorm_scale` | float | The mob's size, as the profile's `scale` sets it. Works on any mob. |
 
 A crawler's hitbox is 0.6 by 0.6 blocks, and it's drawn face down. `13b` is the left arm and both legs. A lost leg in `hellstorm_limbs` only changes the look. Only `hellstorm_crawler` makes a zombie crawl.
 
-The tags work only on `minecraft:zombie`, and they work outside games too:
+The crawler and limb tags work only on `minecraft:zombie`. All of them work outside games too:
 
 ```
-/summon minecraft:zombie ~ ~ ~ {ForgeData:{hellstorm_crawler:{speed_multiplier:0.5f},hellstorm_limbs:4b}}
+/summon minecraft:zombie ~ ~ ~ {ForgeData:{hellstorm_crawler:{speed_multiplier:0.8f},hellstorm_limbs:4b}}
 ```
 
 With dismemberment off, a crawler keeps its flat hitbox and slow speed but is drawn standing, and lost limbs still show.

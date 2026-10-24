@@ -42,7 +42,7 @@ Forge reloads the file when you save it. A game reads the sections from `[rounds
 
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
-| `max_passage_gap` | `2` | 0 to 8 | Two rooms connect when a mob can walk between them through at most this many cells outside any room, such as a doorway. Validation, `/hs map paths`, and pathfinding use it. |
+| `max_passage_gap` | `2` | 0 to 8 | Two rooms connect when a mob can walk between them in at most this many steps outside any room, such as a doorway. Validation, `/hs map paths`, and pathfinding use it. |
 
 ### `[export]`
 
@@ -71,6 +71,7 @@ The formulas follow Black Ops. [Gameplay](Gameplay#rounds) shows the numbers the
 | `intermission_ms` | `5000` | 0 to 600000 | The break between rounds, in milliseconds. |
 | `countdown_ticks` | `100` | 0 to 12000 | The countdown after `/hs game start`. |
 | `game_over_ticks` | `200` | 0 to 12000 | How long the game-over screen lasts before the map resets. |
+| `runner_chance` | `0.1` | 0.0 to 1.0 | The chance each zombie is a runner, 1.2 times as fast as the rest. The last zombie of a round always runs. See [Gameplay](Gameplay#runners). |
 
 ### `[spawning]`
 
