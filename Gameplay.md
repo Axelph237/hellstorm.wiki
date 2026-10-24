@@ -15,7 +15,7 @@ When it ends, the game saves your inventory, effects, position, and game mode, a
 | Starting with | Default | Setting |
 |---|---|---|
 | Points | 500 | `economy.starting_points` |
-| Guns | `tacz:m1911`, with an endless reserve (you still reload) | `players.starting_guns`, `players.starting_guns_unlimited_ammo` |
+| Guns | `tacz:m1911`, with an endless reserve shown as ∞ (you still reload) | `players.starting_guns`, `players.starting_guns_unlimited_ammo` |
 | Items | An iron sword | `players.starting_items` |
 
 When you leave or the game ends, you get back exactly what was saved.
