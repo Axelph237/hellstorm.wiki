@@ -251,7 +251,7 @@ The map's edit or play mode is also saved with the world. See [Getting Started](
 
 Each machine stores its own settings, and map packs keep them. Set them with the machine's settings screen; machines have no commands.
 
-To open the screen, use the machine as an op in creative mode, outside a game. Click **Done** to save. If the server refuses the settings, the screen stays open and says why. Anyone else who uses a machine outside a game sees its settings in chat.
+To open the screen, use the machine as an op in creative mode, outside a game. Click **Done** to save. If the server refuses the settings, the screen stays open and says why. For anyone else, using a machine outside a game does nothing.
 
 | Machine | What the screen sets |
 | --- | --- |

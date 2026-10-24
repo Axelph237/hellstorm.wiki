@@ -50,7 +50,7 @@ Set them on the controller's settings screen: use it as an op in creative mode, 
 | Needs power | on | |
 | Signal (1-15) | 15 | 1 to 15 |
 
-Larger values are refused. Anyone else who uses the controller outside a game sees its settings and current phase in chat.
+Larger values are refused.
 
 ### Redstone output
 
