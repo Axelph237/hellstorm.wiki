@@ -66,7 +66,7 @@ The machine takes the color of the item it sells, and shows up to 6 copies on it
 | Vigoraid | `#D33A2C` |
 | Load-Up | `#3FAE4A` |
 | Hellfire | `#E3A92B` |
-| Saint's Brew | `#4AA3DF` |
+| Saint's Brew | `#D6A44F` |
 | Wandering Spirit | `#F2D64B` |
 | Off-Hand | `#2F8F5B` |
 
