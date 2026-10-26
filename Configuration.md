@@ -1,12 +1,13 @@
 # Configuration
 
-Hellstorm has three config files. Debug rules are saved with the world, and each machine stores its own settings.
+Hellstorm has four config files. Debug rules are saved with the world, and each machine stores its own settings.
 
 ## Config files
 
 | File | Forge type | Where it is | Who edits it | When a change applies |
 | --- | --- | --- | --- | --- |
 | `hellstorm-server.toml` | server | `<world>/serverconfig/` | The server owner | When you save the file. Game rules reach the next game. |
+| `hellstorm-defaults.toml` | server | `<world>/serverconfig/` | The server owner | When you save the file. Applies to the next item a machine is set to sell. See [Defaults config](#defaults-config). |
 | `hellstorm-client.toml` | client | `config/` in the game folder | Each player | When you save the file. |
 | `hellstorm-common.toml` | common | `config/` in the game or server folder | Both sides, each its own copy | After a restart. |
 
@@ -206,6 +207,96 @@ Settings for [Lua scripts](Scripting). Only the server owner can change these, n
 | `instruction_budget` | `1000000` | 1000 to 1000000000 | Lua instructions one listener call or script load may run before it's stopped. |
 | `max_consecutive_errors` | `5` | 1 to 1000 | Failures in a row that turn a listener off for the rest of the game. |
 | `max_string_length` | `1000000` | 1000 to 100000000 | The longest string, in bytes, a script may build with `string.rep`, `..`, `string.format`, `string.gsub` or `table.concat`. |
+
+## Defaults config
+
+`hellstorm-defaults.toml` sits beside `hellstorm-server.toml` in `serverconfig/`. It says what a wall-buy or vending machine starts with when it's set to sell an item: when you press **Sell held** on its settings screen, and when you place a new wall-buy (it sells the AK-47 at its listed price). Change the machine's settings afterwards as you like; the defaults only fill them in. Whether a machine needs the power isn't listed: vending machines do by default and wall-buys don't. A wall-buy placed from a copied item that carries its settings keeps them.
+
+Each entry is one line in a list:
+
+```toml
+[wall_buys]
+guns = ["tacz:ak47 = 1200, refill_ammo, 600, 4500", ...]
+items = ["hellstorm:vigoraid = 2500, deny, 0, 0", ...]
+```
+
+The parts are `<id> = <cost>, <buying again>, <ammo cost>, <upgraded ammo cost>`. Buying again is one of the [repurchase modes](Wall-Buys#repurchase-modes); `refill_ammo` is for guns only. The ammo costs can be left off (`"tacz:ak47 = 1200, refill_ammo"`), for half the cost and 4500.
+
+- `guns` lists TacZ guns by gun id, the id `/hs give` takes, from any gun pack.
+- `items` lists anything else by item id.
+
+An item that isn't listed keeps the machine's current cost when you sell it. An entry that can't be read is left out, with a warning in the server log that names it. Forge reloads the file when you save it.
+
+### Default guns
+
+Every gun in TacZ's default gun pack refills ammo when bought again.
+
+| Gun | Type | Cost | Ammo | Upgraded ammo |
+|---|---|---|---|---|
+| `tacz:taurus943` | Pistols | 400 | 200 | 4500 |
+| `tacz:glock_17` | Pistols | 500 | 250 | 4500 |
+| `tacz:m9a4` | Pistols | 500 | 250 | 4500 |
+| `tacz:m1911` | Pistols | 500 | 250 | 4500 |
+| `tacz:cz75` | Pistols | 500 | 250 | 4500 |
+| `tacz:p320` | Pistols | 600 | 300 | 4500 |
+| `tacz:hk_mk23` | Pistols | 600 | 300 | 4500 |
+| `tacz:b93r` | Pistols | 750 | 400 | 4500 |
+| `tacz:rhino357` | Pistols | 750 | 400 | 4500 |
+| `tacz:deagle` | Pistols | 1000 | 500 | 4500 |
+| `tacz:timeless50` | Pistols | 1000 | 500 | 4500 |
+| `tacz:lonetrail` | Pistols | 1000 | 500 | 4500 |
+| `tacz:taurus500` | Pistols | 1200 | 600 | 4500 |
+| `tacz:deagle_golden` | Pistols | 1500 | 750 | 4500 |
+| `tacz:uzi` | SMGs | 1000 | 500 | 4500 |
+| `tacz:hk_mp5a5` | SMGs | 1000 | 500 | 4500 |
+| `tacz:ump45` | SMGs | 1200 | 600 | 4500 |
+| `tacz:vector45` | SMGs | 1200 | 600 | 4500 |
+| `tacz:p90` | SMGs | 1300 | 650 | 4500 |
+| `tacz:sks_tactical` | Rifles | 1000 | 500 | 4500 |
+| `tacz:m16a1` | Rifles | 1200 | 600 | 4500 |
+| `tacz:m16a4` | Rifles | 1200 | 600 | 4500 |
+| `tacz:ak47` | Rifles | 1200 | 600 | 4500 |
+| `tacz:type_81` | Rifles | 1200 | 600 | 4500 |
+| `tacz:qbz_95` | Rifles | 1300 | 650 | 4500 |
+| `tacz:qbz_191` | Rifles | 1400 | 700 | 4500 |
+| `tacz:m4a1` | Rifles | 1400 | 700 | 4500 |
+| `tacz:g36k` | Rifles | 1400 | 700 | 4500 |
+| `tacz:spr15hb` | Rifles | 1400 | 700 | 4500 |
+| `tacz:aug` | Rifles | 1500 | 750 | 4500 |
+| `tacz:scar_l` | Rifles | 1500 | 750 | 4500 |
+| `tacz:fn_fal` | Rifles | 1500 | 750 | 4500 |
+| `tacz:hk_g3` | Rifles | 1500 | 750 | 4500 |
+| `tacz:mk14` | Rifles | 1500 | 750 | 4500 |
+| `tacz:hk416d` | Rifles | 1600 | 800 | 4500 |
+| `tacz:scar_h` | Rifles | 1600 | 800 | 4500 |
+| `tacz:db_short` | Shotguns | 1000 | 500 | 4500 |
+| `tacz:db_long` | Shotguns | 1000 | 500 | 4500 |
+| `tacz:m870` | Shotguns | 1500 | 750 | 4500 |
+| `tacz:m1014` | Shotguns | 1500 | 750 | 4500 |
+| `tacz:spas_12` | Shotguns | 2000 | 1000 | 4500 |
+| `tacz:aa12` | Shotguns | 2500 | 1250 | 4500 |
+| `tacz:springfield1873` | Snipers | 1000 | 500 | 4500 |
+| `tacz:kar98` | Snipers | 1000 | 500 | 4500 |
+| `tacz:m700` | Snipers | 1500 | 750 | 4500 |
+| `tacz:ai_awp` | Snipers | 2000 | 1000 | 4500 |
+| `tacz:m107` | Snipers | 2500 | 1250 | 4500 |
+| `tacz:m95` | Snipers | 3000 | 1500 | 4500 |
+| `tacz:rpk` | Machine guns | 2000 | 1000 | 4500 |
+| `tacz:m249` | Machine guns | 2500 | 1250 | 4500 |
+| `tacz:fn_evolys` | Machine guns | 3000 | 1500 | 4500 |
+| `tacz:minigun` | Machine guns | 5000 | 2500 | 4500 |
+| `tacz:m320` | Launchers | 2500 | 1250 | 4500 |
+| `tacz:rpg7` | Launchers | 3000 | 1500 | 4500 |
+
+### Default items
+
+The perk cans. With `deny`, a player carrying a can can't buy another. A can whose perk they already have is refused anyway, whatever the list says.
+
+| Item | Cost | Buying again |
+|---|---|---|
+| `hellstorm:vigoraid` (Vigoraid) | 2500 | `deny` |
+| `hellstorm:load_up` (Load-Up) | 3000 | `deny` |
+| `hellstorm:saints_brew` (Saint's Brew) | 1500 | `deny` |
 
 ## Client config
 

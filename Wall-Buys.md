@@ -2,7 +2,7 @@
 
 A wall-buy is a plate on a wall that sells one item for points, usually a TacZ gun. The plate shows the item the way an item frame does.
 
-Place a **Wall-Buy** (`hellstorm:wall_buy`) on the face of a wall. On a floor or ceiling, it faces you. A new wall-buy sells `tacz:ak47` for 1200 points.
+Place a **Wall-Buy** (`hellstorm:wall_buy`) on the face of a wall. On a floor or ceiling, it faces you. A new wall-buy sells `tacz:ak47` at its default price, 1200 points unless the server's defaults say otherwise (see [Defaults config](Configuration#defaults-config)).
 
 ## Set what it sells
 
@@ -10,7 +10,7 @@ Hold the item to sell, then use the wall-buy as an op in creative mode, outside 
 
 | Setting | What it does |
 |---|---|
-| Sells | The held item, copied with its count and NBT. A gun keeps unlimited ammo if it has it. |
+| Sells | The held item, copied with its count and NBT. A gun keeps unlimited ammo if it has it. **Sell held** also fills in the item's cost, buying again and ammo costs from the server's [defaults](Configuration#defaults-config), if it's listed there. Every gun in TacZ's default gun pack and every perk can is. |
 | Cost | The price, a whole number, 0 or more. |
 | Ammo cost, Upgraded ammo | The refill price, and the refill price for an upgraded gun. Defaults: half the cost, and 4500. |
 | Buying again | What buying again does. See [Repurchase modes](#repurchase-modes). Default `refill_ammo` for a TacZ gun, `top_up` for an item that stacks, `deny` for anything else. |
