@@ -1,6 +1,6 @@
 # Datapacks
 
-Zombies, power-ups, special rounds, crate pools, upgrades, gun balance, and scripts all come from datapack files. A datapack can add its own or replace the mod's.
+Zombies, power-ups, special rounds, crate pools, upgrades, gun balance, purchase defaults, and scripts all come from datapack files. A datapack can add its own or replace the mod's.
 
 ## Folders
 
@@ -14,6 +14,8 @@ Every Hellstorm file lives under `data/<namespace>/hellstorm/`:
 | `box_pools/` | What a Mystery Crate can give. | [Mystery Crate pools](#mystery-crate-pools) |
 | `punch/` | What an item becomes in Dante's Toil. | [Upgrades](#upgrades) |
 | `gun_balance/` | Damage and reserve ammo for one TacZ gun. | [Gun balance](#gun-balance) |
+| `gun_purchases/` | What a machine starts with when it's set to sell one TacZ gun. | [Purchase defaults](#purchase-defaults) |
+| `item_purchases/` | The same for one item that isn't a TacZ gun. | [Purchase defaults](#purchase-defaults) |
 | `scripts/` | A Lua script (`.lua`). | [Scripting](Scripting) |
 | `events/` | An event def that binds a game event to a script function. | [Scripting](Scripting) |
 
@@ -32,7 +34,7 @@ To ship a datapack with a map, name its folder `datapacks/<map name>`. `/hs map 
 
 ## Ids and overriding
 
-A file's id is its namespace and its path under the kind's folder, without `.json`. `data/mymap/hellstorm/mob_profiles/bosses/ogre.json` is `mymap:bosses/ogre`. Gun balance files are the exception, because their id must be the gun's id. Upgrade files are the other exception: one file holds many upgrades, each with its own id (see [Upgrades](#upgrades)).
+A file's id is its namespace and its path under the kind's folder, without `.json`. `data/mymap/hellstorm/mob_profiles/bosses/ogre.json` is `mymap:bosses/ogre`. Gun balance and purchase default files are the exception, because their id must be the gun's or the item's id. Upgrade files are the other exception: one file holds many upgrades, each with its own id (see [Upgrades](#upgrades)).
 
 To replace one of the mod's files, use the same namespace and path. `data/hellstorm/hellstorm/powerups/nuke.json` replaces the mod's Nuke. When two packs have the same file, the one with the higher priority wins, and `/datapack enable <pack> last` gives a pack the highest. The winning file replaces the other completely. Fields don't merge, so copy every field you want to keep.
 
@@ -52,6 +54,7 @@ Run `/reload` after a change. The server log shows a line per kind, such as `Loa
 | Mystery Crate pools | From each game's first roll of that pool. |
 | Upgrades | At once. |
 | Gun balance | Damage at once. Guns already handed out keep their old reserve. |
+| Purchase defaults | The next time a machine is set to sell the item, or a wall-buy is placed. |
 | Scripts and event defs | From the next game, or after `/hs scripts reload`. |
 
 ## Mistakes in a file
@@ -405,6 +408,32 @@ A gun balance file changes one TacZ gun's damage and reserve ammo. Its id must b
 A gun's reserve is its magazine size times `players.reserve_magazines` (4 by default) times `reserve_multiplier`. The damage multiplier applies to every gun with that id, and stacks with upgrades and perks.
 
 A gun with no file plays as TacZ made it. The mod ships files for 50 of TacZ's default guns in `data/tacz/hellstorm/gun_balance/`. To return one of them to TacZ's numbers, override its file with `{}`.
+
+## Purchase defaults
+
+A purchase default says what a wall-buy or vending machine starts with when it's set to sell an item. It applies when you press **Sell held** on the machine's settings screen, and when you place a new wall-buy, which sells the AK-47. Change the machine's settings afterwards as you like. The file only fills them in.
+
+A gun's file is in `gun_purchases/`, and its id must be the gun's id, the one `/hs give` takes. The file for `tacz:ak47` is `data/tacz/hellstorm/gun_purchases/ak47.json`. Any other item's file is in `item_purchases/`, under the item's id. The file for `hellstorm:vigoraid` is `data/hellstorm/hellstorm/item_purchases/vigoraid.json`.
+
+```json
+{
+  "cost": 1200,
+  "repurchase": "refill_ammo",
+  "ammo_cost": 600,
+  "pap_ammo_cost": 4500
+}
+```
+
+| Field | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `cost` | whole number, 0 or more | required | The price. |
+| `repurchase` | `refill_ammo`, `top_up`, `duplicate` or `deny` | required | What buying again does. See [Repurchase modes](Wall-Buys#repurchase-modes). `refill_ammo` is for gun files only. |
+| `ammo_cost` | whole number, 0 or more | half of `cost` | The refill price. |
+| `pap_ammo_cost` | whole number, 0 or more | `4500` | The refill price for an upgraded gun. |
+
+Whether the machine needs the power isn't in the file. Vending machines need it by default and wall-buys don't. A wall-buy placed from a copied item that carries its settings keeps them. An item with no file keeps the machine's current cost when you sell it. Potions have no files, because every potion has the id `minecraft:potion`.
+
+The mod ships files for all 54 guns in TacZ's default gun pack and for the three perk cans. [Wall-Buys](Wall-Buys#default-prices) lists their prices.
 
 ## A complete content pack
 
