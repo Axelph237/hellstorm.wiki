@@ -22,7 +22,7 @@ When you leave or the game ends, you get back exactly what was saved.
 
 In a game you can only use Hellstorm's blocks: wall-buys, machines, and the rest. Doors, trapdoors, levers, buttons, and chests don't open or move. A map's datapack can allow some blocks by adding them to the block tag `hellstorm:usable_in_game`, in `data/hellstorm/tags/blocks/usable_in_game.json`.
 
-The HUD shows the round and the zombies left at the top left. A row for each player sits in the middle of the right side: their points, the first 6 letters of their name, and their face. A player's face turns red while they're down and becomes a skeleton's once they're dead. Your points are gold. The `player_list` setting in the [client config](Configuration) moves the list to the top, middle or bottom of either side.
+The HUD shows the round and the zombies left at the top left. A row for each player sits in the middle of the right side: their points, the first 6 letters of their name, and their face. A player's face turns red while they're down and becomes a skeleton's once they're dead. Your points are gold. Every part of the HUD can be moved or hidden in the [client config](Configuration), and the player board can read the other way.
 
 ## Rounds
 

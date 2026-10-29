@@ -221,10 +221,26 @@ Each player has their own `config/hellstorm-client.toml`. Forge reloads it when 
 
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
-| `scale` | `1.0` | 0.5 to 2.0 | The size of the round, player list and power-up timers, on top of the GUI scale. Prompts keep their size. |
-| `show_popups` | `true` | | Shows +N and -N next to your points in the player list when they change. |
+| `scale` | `1.0` | 0.5 to 2.0 | The size of every HUD element, on top of the GUI scale. Prompts keep their size. |
+| `show_popups` | `true` | | Shows +N and -N next to your points on the player board when they change. |
 | `prompt_style` | `WORLD` | `WORLD` or `HUD` | Shows prompts at the thing you look at, or under the crosshair. |
-| `player_list` | `CENTER_RIGHT` | `TOP_LEFT`, `CENTER_LEFT`, `BOTTOM_LEFT`, `TOP_RIGHT`, `CENTER_RIGHT` or `BOTTOM_RIGHT` | Where the rows of players sit. On the left a row reads face, name, points; on the right points, name, face. |
+
+Each part of the HUD has its own section under `[hud]`, with the same three keys:
+
+| Section | Default `x` | Default `y` | What it is |
+| --- | --- | --- | --- |
+| `[hud.round]` | `0.0` | `0.0` | The round number and the zombies left. |
+| `[hud.players]` | `1.0` | `0.5` | The player board: a row per player. |
+| `[hud.timers]` | `0.5` | `0.0` | The timed power-ups. |
+| `[hud.bar]` | `0.5` | `0.4` | The progress bar for reviving, bleeding out and rebuilding. |
+
+| Key | Default | Range | What it does |
+| --- | --- | --- | --- |
+| `x` | per section | 0.0 to 1.0 | Across the screen: 0 against the left edge, 1 against the right, 0.5 centred. |
+| `y` | per section | 0.0 to 1.0 | Down the screen: 0 against the top edge, 1 against the bottom, 0.5 centred. |
+| `hidden` | `false` | | Hides that part of the HUD. |
+
+`[hud.players]` also has `justify`, `RIGHT` by default: each row reads points, name, face, with the faces on the right. `LEFT` reads face, name, points.
 
 ## Common config
 
