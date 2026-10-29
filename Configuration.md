@@ -221,9 +221,10 @@ Each player has their own `config/hellstorm-client.toml`. Forge reloads it when 
 
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
-| `scale` | `1.0` | 0.5 to 2.0 | The size of the round, points, and perks HUD, on top of the GUI scale. Prompts keep their size. |
-| `show_popups` | `true` | | Shows +N and -N next to your points when they change. |
+| `scale` | `1.0` | 0.5 to 2.0 | The size of the round, player list and power-up timers, on top of the GUI scale. Prompts keep their size. |
+| `show_popups` | `true` | | Shows +N and -N next to your points in the player list when they change. |
 | `prompt_style` | `WORLD` | `WORLD` or `HUD` | Shows prompts at the thing you look at, or under the crosshair. |
+| `player_list` | `CENTER_RIGHT` | `TOP_LEFT`, `CENTER_LEFT`, `BOTTOM_LEFT`, `TOP_RIGHT`, `CENTER_RIGHT` or `BOTTOM_RIGHT` | Where the rows of players sit. On the left a row reads face, name, points; on the right points, name, face. |
 
 ## Common config
 
