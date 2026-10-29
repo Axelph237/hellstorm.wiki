@@ -27,7 +27,7 @@ Each perk has a potion, `minecraft:potion` with `Potion` set to the effect id, p
 /give @s minecraft:potion{Potion:"hellstorm:hellfire"}
 ```
 
-Vigoraid, Load-Up and Saint's Brew also come as cans, `hellstorm:vigoraid`, `hellstorm:load_up` and `hellstorm:saints_brew`. You drink a can in 1.6 seconds, like a potion. It leaves no bottle and doesn't stack. Each can's tooltip says what it does: Vigoraid "Doubles HP", Load-Up "Doubles reload speed", Saint's Brew "Doubles revive speed".
+Vigoraid, Load-Up, Saint's Brew, Off-Hand and Wandering Spirit also come as cans, `hellstorm:vigoraid`, `hellstorm:load_up`, `hellstorm:saints_brew`, `hellstorm:off_hand` and `hellstorm:jockey_energy`. You drink a can in 1.6 seconds, like a potion. It leaves no bottle and doesn't stack. Each can's tooltip says what it does: Vigoraid "Doubles HP", Load-Up "Doubles reload speed", Saint's Brew "Doubles revive speed", Off-Hand "Carries a third gun", Wandering Spirit "Boosts movement speed".
 
 Looking at a vending machine shows its prompt in front of the machine, with the drink's lore on a smaller line under its name and price: the can's own line, or the drink's `Lore` tag if it has one, such as `/give @s hellstorm:load_up{display:{Lore:['"Tastes like iron"']}}`.
 
