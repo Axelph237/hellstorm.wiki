@@ -2,7 +2,7 @@
 
 A vending machine sells a drink that gives a perk. A perk is an effect that lasts until you go down.
 
-Place a **Vending Machine** (`hellstorm:perk_machine`). It's two blocks wide and two tall. A new machine sells a Vigoraid potion for 2500 points, refuses a second purchase, and needs power.
+Place a **Vending Machine** (`hellstorm:perk_machine`). It's two blocks wide and two tall. A new machine sells a Vigoraid can for 2500 points, refuses a second purchase, and needs power.
 
 ## The six perks
 
@@ -27,7 +27,7 @@ Each perk has a potion, `minecraft:potion` with `Potion` set to the effect id, p
 /give @s minecraft:potion{Potion:"hellstorm:hellfire"}
 ```
 
-Vigoraid, Load-Up, Saint's Brew, Off-Hand and Wandering Spirit also come as cans, `hellstorm:vigoraid`, `hellstorm:load_up`, `hellstorm:saints_brew`, `hellstorm:off_hand` and `hellstorm:jockey_energy`. You drink a can in 1.6 seconds, like a potion. It leaves no bottle and doesn't stack. Each can's tooltip says what it does: Vigoraid "Doubles HP", Load-Up "Doubles reload speed", Saint's Brew "Doubles revive speed", Off-Hand "Carries a third gun", Wandering Spirit "Boosts movement speed".
+Every perk also comes as a can: `hellstorm:vigoraid`, `hellstorm:load_up`, `hellstorm:saints_brew`, `hellstorm:off_hand`, `hellstorm:jockey_energy` and `hellstorm:hellfire`. You drink a can in 1.6 seconds, like a potion. It leaves no bottle and doesn't stack. Each can's tooltip says what it does: Vigoraid "Doubles HP", Load-Up "Doubles reload speed", Saint's Brew "Doubles revive speed", Off-Hand "Carries a third gun", Wandering Spirit "Boosts movement speed", Hellfire "Boosts fire rate".
 
 Looking at a vending machine shows its prompt in front of the machine, with the drink's lore on a smaller line under its name and price: the can's own line, or the drink's `Lore` tag if it has one, such as `/give @s hellstorm:load_up{display:{Lore:['"Tastes like iron"']}}`.
 
