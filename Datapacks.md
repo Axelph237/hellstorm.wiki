@@ -134,7 +134,7 @@ A power-up drops from a zombie a player kills, and picking it up applies its eff
 | `name` | string | required | A lang key or plain text. Every player sees it on pickup, and next to the timer of a timed effect. |
 | `weight` | integer, 0 to 1,000,000 | `10` | Its share of random drops. 0 never drops at random, but a wave event's `last_kill_drop` can still drop it. |
 | `duration_ticks` | integer, 1 to 72,000 | `600` | How long a timed effect lasts. 20 ticks are one second. |
-| `item` | item, as `/give` takes it | `minecraft:nether_star` | The item the floating pickup shows, with SNBT after the id if needed, as in `minecraft:paper{CustomModelData:7}`. An unknown item skips the file. |
+| `item` | item, as `/give` takes it | `minecraft:nether_star` | The item the floating pickup shows, and its timer on the HUD for a timed one, with SNBT after the id if needed, as in `minecraft:paper{CustomModelData:7}`. An unknown item skips the file. |
 | `effect` | object | required | `{ "type": "<effect>" }`, with a type from the table below. |
 
 | Effect `type` | Timed | What it does |
@@ -154,11 +154,11 @@ The mod's six power-ups, in `data/hellstorm/hellstorm/powerups/`:
 
 | Id | Shown as | `weight` | `duration_ticks` | `item` |
 | --- | --- | --- | --- | --- |
-| `hellstorm:max_ammo` | Max Ammo | 10 | | `minecraft:spectral_arrow` |
+| `hellstorm:max_ammo` | Max Ammo | 10 | | `tacz:ammo_box{Level:2,AmmoId:"tacz:9mm",AmmoCount:1}` (TacZ's diamond ammo box, closed) |
 | `hellstorm:insta_kill` | Insta-Kill | 10 | 600 | `minecraft:skeleton_skull` |
 | `hellstorm:double_points` | Double Points | 10 | 600 | `minecraft:gold_ingot` |
 | `hellstorm:nuke` | Nuke | 6 | | `minecraft:tnt` |
-| `hellstorm:carpenter` | Carpenter | 6 | | `minecraft:oak_planks` |
+| `hellstorm:carpenter` | Carpenter | 6 | | `minecraft:netherite_axe` |
 | `hellstorm:fire_sale` | Fire Sale | 4 | 600 | `minecraft:emerald` |
 
 Each one's `effect` type matches its id.
