@@ -10,9 +10,9 @@ Place a **Vending Machine** (`hellstorm:perk_machine`). It's two blocks wide and
 |---|---|---|
 | Vigoraid | `hellstorm:vigorade` | +20 max health (10 hearts), and heals the added health. |
 | Load-Up | `hellstorm:reload` | Reloads TacZ guns twice as fast. |
-| Hellfire | `hellstorm:hellfire` | TacZ guns fire 33% faster, on top of the upgrader's fire rate. |
+| Hellfire | `hellstorm:hellfire` | TacZ guns fire 30% faster, on top of the upgrader's fire rate. |
 | Saint's Brew | `hellstorm:saints_brew` | Revives teammates twice as fast. Playing alone, you revive yourself. |
-| Wandering Spirit | `hellstorm:jockey_energy` | Moves 7% faster. |
+| Wandering Spirit | `hellstorm:jockey_energy` | Moves 50% faster. |
 | Off-Hand | `hellstorm:off_hand` | One more weapon slot. |
 
 Three ids (`vigorade`, `reload`, `jockey_energy`) keep older names so saved maps keep working.

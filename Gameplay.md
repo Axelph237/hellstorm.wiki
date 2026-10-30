@@ -122,7 +122,7 @@ When drops happen:
 
 Every 5th round, from round 5, is a hound round. Fog closes in and everyone sees "Something is coming. The hounds are loose."
 
-- Only hellhounds come. They're half again the size of a wolf, move 2.25 times as fast as that round's zombies, and bite for 3.
+- Only hellhounds come. They're half again the size of a wolf, move twice as fast as that round's zombies, and bite for 3.
 - There are three quarters as many as zombies would be, spawning 1.5 times as fast.
 - They're weak: 2 health in round 5, 3.8 in round 10, 6.1 in round 15, and 9.9 in round 20.
 - The last hound drops a Max Ammo, even past the drop limit.
@@ -131,14 +131,14 @@ Datapacks can add other special rounds or turn this one off. See [Datapacks](Dat
 
 ## Runners
 
-One zombie in ten is a runner (`rounds.runner_chance`). A runner moves as fast as a walking player, about 4.3 blocks a second, unless its round already makes it faster. From round 9, every zombie is about that fast. When a round's last zombie is the only one left, it becomes a runner too. A crawler can be a runner: it moves at 0.8 of a runner's speed.
+One zombie in ten is a runner (`rounds.runner_chance`). A runner moves 0.6 of the way from a player's walking speed to their sprint, about 5.1 blocks a second, unless its round already makes it faster. A sprinting player still outruns it. When a round's last zombie is the only one left, it becomes a runner too. A crawler can be a runner: it moves at 0.75 of a runner's speed.
 
 ## Zombies lose limbs
 
 A limb comes off once the gunshots that hit it add up to 55% of the zombie's max health.
 
 - A lost arm only changes how the zombie looks.
-- A lost leg makes it a crawler, 0.6 blocks tall and moving at 0.8 of its speed. Crawlers lose no more limbs.
+- A lost leg makes it a crawler, 0.6 blocks tall and moving at 0.75 of its speed. Crawlers lose no more limbs.
 
 Only gunshots take limbs, and only from plain `minecraft:zombie` mobs. Server owners can turn this off with `dismemberment` (see [Compatibility](Compatibility#the-zombie-renderer)).
 

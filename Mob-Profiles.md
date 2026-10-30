@@ -133,7 +133,7 @@ A plain Minecraft zombie, and the only profile with a weight above 0. Games use 
 
 ### `hellstorm:hellhound`
 
-A wolf half again its normal size, at 2.25 times zombie speed, with 3 damage. Only the hounds round spawns it. See [Datapacks](Datapacks#the-hounds-round).
+A wolf half again its normal size, at twice zombie speed, with 3 damage. Only the hounds round spawns it. See [Datapacks](Datapacks#the-hounds-round).
 
 ```json
 {
@@ -141,7 +141,7 @@ A wolf half again its normal size, at 2.25 times zombie speed, with 3 damage. On
   "weight": 0,
   "ai": "replace",
   "health_multiplier": 0.0242424,
-  "speed_multiplier": 2.25,
+  "speed_multiplier": 2.0,
   "damage": 3.0,
   "scale": 1.5
 }
@@ -159,14 +159,14 @@ The health multiplier lets one shot kill it in the first hounds round:
 
 ### `hellstorm:crawler`
 
-A zombie that crawls at 0.8 times zombie speed from the moment it spawns. Only a wave event's `mob_override` spawns it.
+A zombie that crawls at 0.75 times zombie speed from the moment it spawns. Only a wave event's `mob_override` spawns it.
 
 ```json
 {
   "entity": "minecraft:zombie",
   "weight": 0,
   "ai": "replace",
-  "nbt": "{ForgeData:{hellstorm_crawler:{speed_multiplier:0.8f}}}"
+  "nbt": "{ForgeData:{hellstorm_crawler:{speed_multiplier:0.75f}}}"
 }
 ```
 
@@ -183,9 +183,9 @@ Both states are tags in the zombie's `ForgeData` compound. They save with the zo
 | Tag | Type | What it does |
 | --- | --- | --- |
 | `hellstorm_crawler` | compound | Makes the zombie a crawler. |
-| `hellstorm_crawler.speed_multiplier` | float | How many times as fast the crawler moves. Left out, or not above 0, it's 0.8. |
+| `hellstorm_crawler.speed_multiplier` | float | How many times as fast the crawler moves. Left out, or not above 0, it's 0.75. |
 | `hellstorm_limbs` | byte | The lost limbs, as a sum of left arm 1, right arm 2, left leg 4, right leg 8. |
-| `hellstorm_runner` | boolean | Makes the mob a runner, moving at least as fast as a walking player. Works on any mob. |
+| `hellstorm_runner` | boolean | Makes the mob a runner, moving at least 0.6 of the way from a player's walk to their sprint. Works on any mob. |
 | `hellstorm_scale` | float | The mob's size, as the profile's `scale` sets it. Works on any mob. |
 
 A crawler's hitbox is 0.6 by 0.6 blocks, and it's drawn face down. `13b` is the left arm and both legs. A lost leg in `hellstorm_limbs` only changes the look. Only `hellstorm_crawler` makes a zombie crawl.

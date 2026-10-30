@@ -46,7 +46,7 @@ The perks work through four player attributes. Commands, effects, and other mods
 |---|---|---|---|---|
 | `hellstorm:reload_speed` | 1 | 0.1 to 10 | TacZ reload speed. 2 reloads in half the time. | Load-Up, +1 |
 | `hellstorm:revive_speed` | 1 | 0.1 to 10 | Revive speed. | Saint's Brew, +1 |
-| `hellstorm:fire_rate` | 1 | 0.1 to 10 | Multiplies a TacZ gun's rounds per minute. | Hellfire, +0.33 |
+| `hellstorm:fire_rate` | 1 | 0.1 to 10 | Multiplies a TacZ gun's rounds per minute. | Hellfire, +0.3 |
 | `hellstorm:extra_weapon_slots` | 0 | 0 to 9 | Guns carried on top of `players.weapon_slots`. | Off-Hand, +1 |
 
 ## Other things Hellstorm registers
