@@ -229,7 +229,8 @@ Each part of the HUD has its own section under `[hud]`, with the same three keys
 
 | Section | Default `x` | Default `y` | What it is |
 | --- | --- | --- | --- |
-| `[hud.round]` | `0.0` | `0.0` | The round number and the zombies left. |
+| `[hud.round]` | `0.0` | `0.0` | The round number. |
+| `[hud.zombies]` | `0.0` | `0.0` | The zombies left, or the countdown and other phases. It sits under the round while `attached` is on. |
 | `[hud.players]` | `1.0` | `0.5` | The player board: a row per player. |
 | `[hud.timers]` | `0.5` | `0.0` | The timed power-ups. |
 | `[hud.bar]` | `0.5` | `0.4` | The progress bar for reviving, bleeding out and rebuilding. |
@@ -239,6 +240,8 @@ Each part of the HUD has its own section under `[hud]`, with the same three keys
 | `x` | per section | 0.0 to 1.0 | Across the screen: 0 against the left edge, 1 against the right, 0.5 centred. |
 | `y` | per section | 0.0 to 1.0 | Down the screen: 0 against the top edge, 1 against the bottom, 0.5 centred. |
 | `hidden` | `false` | | Hides that part of the HUD. |
+
+`[hud.zombies]` also has `attached`, `true` by default: it sits just under the round's panel, wherever the round is, lined up with it. Set it to `false` to place it with its own `x` and `y`.
 
 `[hud.players]` also has `justify`, `RIGHT` by default: each row reads points, name, face, with the faces on the right. `LEFT` reads face, name, points.
 
