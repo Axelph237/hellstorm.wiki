@@ -1,6 +1,6 @@
 # Wall-buys
 
-A wall-buy is a plate on a wall that sells one item for points, usually a TacZ gun. The plate shows the item the way an item frame does, and grows to fit it: a rifle gets a long plate, and nothing gets one smaller than three quarters of a block square.
+A wall-buy is a plate on a wall that sells one item for points, usually a TacZ gun. The plate shows the item the way an item frame does, and grows to fit it: a rifle gets a long plate, and nothing gets one smaller than three quarters of a block square. The plate looks like the block it's on, so a wall-buy blends into its wall, and the gun glows gold when you're within 5 blocks, never through a wall.
 
 Place a **Wall-Buy** (`hellstorm:wall_buy`) on the face of a wall. On a floor or ceiling, it faces you. A new wall-buy sells `tacz:ak47` at its default price, 1200 points unless a datapack says otherwise (see [Default prices](#default-prices)).
 
