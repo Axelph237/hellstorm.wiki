@@ -7,6 +7,7 @@
 - [Windows and Spawns](Windows-and-Spawns)
 - [Validating Maps](Validating-Maps)
 - [Map Packs](Map-Packs)
+- [Generated Maps](Generated-Maps)
 
 **Machines**
 - [Wall-Buys](Wall-Buys)
