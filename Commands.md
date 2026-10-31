@@ -105,3 +105,4 @@ Debug rules are saved with the world. Cheats apply per player and clear on resta
 | `/hs debug <rule> <true\|false>` | No | Sets `show_errors`, `show_paths`, or `no_zombies`. |
 | `/hs debug infinite_money <true\|false> [<players>]` | Without `players` | Purchases cost those players nothing. `players` defaults to you. |
 | `/hs debug god <true\|false> [<players>]` | Without `players` | Those players take no damage. |
+| `/hs debug round <round>` | No | Skips the game in this world to that round now, with its zombie count, health, speed and any special round. The zombies alive are removed without points or drops. Works once round 1 has begun. |
