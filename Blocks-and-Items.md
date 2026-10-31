@@ -18,6 +18,9 @@ Everything below is in the **Hellstorm Map Tools** creative tab except the Windo
 | Mystery Crate | `hellstorm:mystery_crate` | One place the crate can appear. Two blocks wide. | [Mystery Crate](Mystery-Crate) |
 | Dante's Toil | `hellstorm:pap_machine` | The upgrader. Two blocks wide. | [Upgrader](Upgrader) |
 | Trap Controller | `hellstorm:trap_controller` | Gives a redstone signal for a while when bought. | [Power and Traps](Power-and-Traps) |
+| Room Block | `hellstorm:room_block` | Saves a room into a room pack, for generated maps. | [Generated Maps](Generated-Maps) |
+| Room Connector | `hellstorm:connector` | Marks an opening where another room can join. | [Generated Maps](Generated-Maps) |
+| Placeholders | `hellstorm:placeholder_wall_buy`, `_vending_machine`, `_mystery_box`, `_upgrader`, `_power_switch` | Stand in for a machine in a room; generation replaces them. | [Generated Maps](Generated-Maps) |
 
 The machines, the spawn marker, and the barricade can't be broken outside creative mode, and drop nothing.
 

@@ -78,6 +78,7 @@ See [Validating Maps](Validating-Maps) and [Map Packs](Map-Packs).
 | `/hs map export <name> [force]` | Saves the map as `hellstorm/maps/<name>.zip`. `force` exports even with errors. |
 | `/hs map import <name> [<pos>] [replace]` | Places the pack in this world. `pos` sets its corner and defaults to where it was exported from. Add `replace` if the world already has a map: it takes the old map's machines, markers and barricades out first. |
 | `/hs map packs` | Lists the packs in `hellstorm/maps/`. |
+| `/hs map generate <packs> [<seed>] [replace]` | Generates a map from room packs with its corner where you stand. `packs` is pack names joined with `+`, or `all`. Without a seed it picks one and says it. Add `replace` if the world already has a map. See [Generated Maps](Generated-Maps). |
 | `/hs map mode [edit\|play]` | Shows or sets the map's mode. Games can't start in edit mode. |
 
 Export, import, and mode switches refuse while a game runs.
