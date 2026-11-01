@@ -4,8 +4,8 @@ Hellstorm can generate a map from rooms you build. You build rooms once, save th
 
 On the Create New World screen, under World Type:
 
-- **Hellstorm Map Workshop** is where you build rooms. It starts with a row of brick rooms and a hallway on a stone platform, each ready to save, and gives you the map maker's kit the first time you join.
-- **Hellstorm Generated Map** generates a map from room packs when the world is first made. Its **Customize** button picks which packs. With none ticked, every pack is used.
+- **Map Workshop** is where you build rooms. It starts with a row of brick rooms and a hallway on a stone platform, each ready to save, and gives you the map maker's kit the first time you join.
+- **Zombies Map** generates a map from room packs when the world is first made. Its **Customize** button picks which packs. With none ticked, every pack is used.
 
 Packs live in `hellstorm/maps/` in your game folder (the server folder on a server), next to [map packs](Map-Packs). A pack someone shares with you goes there too, as a folder or a zip.
 
@@ -32,7 +32,7 @@ Draw the room's zone with the [Zone Wand](Building-Rooms) as usual, and put in i
 
 Two openings join when they're the same size and face each other. An opening nothing joins is walled up with the pack's seal block.
 
-**Saving.** Place a Room Block near the room and use it. Set the pack, the room's name, its **tags** (such as `start`, `hallway`, `pack_a_punch`), its **weight** (how often it's picked; 0 means only when a rule needs it), **at most** how many a map has, and its box: **offset** from the Room Block and **size**, three numbers each. The box is outlined. **Save room** saves it, or says what's wrong. A room needs at least one connector, each on the side it faces out of.
+**Saving.** Place a Room Block near the room and use it. Set the pack, the room's name, its **tags** (such as `start`, `hallway`, `pack_a_punch`), its **weight** (how often it's picked; 0 means only when a rule needs it), **at most** how many a map has, and its box: **offset** from the Room Block and **size**, three numbers each. The box is outlined. **Done** saves the room, or says what's wrong. To save every room near you at once, run `/hs map saverooms`. A room needs at least one connector, each on the side it faces out of.
 
 ## The pack
 
@@ -82,7 +82,7 @@ Rules a map can't meet with your rooms (an upgrader at depth 4 when no room reac
 
 ## Generating
 
-- **A world.** Make a Hellstorm Generated Map world. The map is built at 0, 64, 0 from the world's seed when the world is first made, and you spawn in its start room. It never changes after that, even if the pack does.
+- **A world.** Make a Zombies Map world. The map is built at 0, 64, 0 from the world's seed when the world is first made, and you spawn in its start room. It never changes after that, even if the pack does.
 - **Anywhere.** `/hs map generate <packs> [<seed>] [replace]` builds one where you stand. `<packs>` is pack names joined with `+`, or `all`. Without a seed it picks one and tells you, so you can make the same map again. It won't run during a game, or over a map unless you add `replace`.
 
 Either way each pack's datapack is installed into the world's `datapacks/` and the server reloads.
